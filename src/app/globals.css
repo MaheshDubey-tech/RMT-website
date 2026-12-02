@@ -52,6 +52,12 @@ body {
   background: #F3C64E;
 }
 
+@media (max-width: 767px) {
+  [data-scene-mode='start'] canvas {
+    display: none !important;
+  }
+}
+
 @keyframes rmtRise {
   from {
     transform: translateY(22px);

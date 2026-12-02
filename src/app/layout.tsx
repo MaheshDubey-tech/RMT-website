@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { DM_Mono, Montserrat } from 'next/font/google';
 import { BUSINESS_INFO, SERVICE_ITEMS } from '@/data/catalog';
+import { SEO_PAGES } from '@/data/seo-pages';
 import './globals.css';
 
 const montserrat = Montserrat({
@@ -26,7 +27,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: `${BUSINESS_INFO.name} — ${BUSINESS_INFO.tagline}`,
   description:
-    'At Rainbow Media Tech, we combine creativity, technology and intelligent strategies — Digital Marketing, App & Web Development, AI Automation, Software Consultancy, and Video Reels.',
+    'Rainbow Media Tech helps businesses in Vasai-Virar grow with digital marketing, SEO, Google and Meta Ads, website development, social media, lead generation and creative services.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://rmt-website-eta.vercel.app'),
   keywords: [
     'Rainbow Media Tech',
     'Digital Marketing Vasai',
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
     'Software Consultancy',
     'Website Development',
     'Video and Reels',
+    ...SEO_PAGES.map((page) => page.title),
   ],
   openGraph: {
     title: `${BUSINESS_INFO.name} — Transforming Ideas Into Digital Success`,
@@ -59,10 +62,10 @@ export default function RootLayout({
     '@type': 'ProfessionalService',
     name: BUSINESS_INFO.name,
     description:
-      'Multidisciplinary digital solutions company offering Digital Marketing, App Development, Web Development, Software Consultancy, AI & Automation, Website Development, and Video Production.',
+      'Digital marketing, SEO, paid advertising, websites, social media, lead generation, automation and creative services for businesses in Vasai-Virar and beyond.',
     email: BUSINESS_INFO.email,
     telephone: BUSINESS_INFO.phoneDisplay,
-    areaServed: 'Worldwide',
+    areaServed: ['Vasai', 'Vasai-Virar', 'Nalasopara', 'Virar', 'Naigaon', 'Worldwide'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Digital Solutions',

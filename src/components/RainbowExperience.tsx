@@ -197,7 +197,7 @@ export function RainbowExperience() {
   const focusedItem = focusedIndex !== null ? CATALOG[focusedIndex] : null;
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#F8F7F3] text-[#09234A]">
+    <div data-scene-mode={sceneMode} className="relative min-h-screen w-full overflow-hidden bg-[#F8F7F3] text-[#09234A]">
       {!webglFailed ? (
         <ThreeGalleryScene
           ref={sceneRef}
@@ -226,7 +226,8 @@ export function RainbowExperience() {
           onClick={goHome}
           className="font-editorial mr-5 text-left text-[17px] font-medium tracking-tight md:mr-9 md:text-[20px]"
         >
-          {BUSINESS_INFO.name}
+          <span className="md:hidden">RMT</span>
+          <span className="hidden md:inline">{BUSINESS_INFO.name}</span>
         </button>
 
         <nav className="hidden items-center gap-6 text-[14px] md:flex" aria-label="Primary">
@@ -282,7 +283,8 @@ export function RainbowExperience() {
             onClick={() => openInquiry()}
             className="font-mono-tech rounded-full border border-[#F3C64E] bg-[#F3C64E] px-3.5 py-1.5 text-[10.5px] uppercase tracking-[0.1em] text-[#09234A] transition hover:bg-[#E8B932] md:px-4"
           >
-            Let&apos;s Work Together
+            <span className="md:hidden">Let&apos;s Talk</span>
+            <span className="hidden md:inline">Let&apos;s Work Together</span>
           </button>
         </div>
       </header>
@@ -290,44 +292,44 @@ export function RainbowExperience() {
       {/* Hero / Start View */}
       {sceneMode === 'start' && !overlayActive && (
         <>
-          <section className="pointer-events-none fixed inset-0 z-10 flex flex-col justify-center px-5 pt-14 md:px-11">
-            <div className="pointer-events-auto max-w-[min(88vw,780px)] md:max-w-[min(58vw,780px)]">
+          <section className="pointer-events-none fixed inset-x-0 bottom-0 top-14 z-10 flex flex-col justify-start overflow-y-auto px-5 pb-28 pt-6 md:inset-0 md:justify-center md:overflow-visible md:px-11 md:pb-0 md:pt-14">
+            <div className="pointer-events-auto max-w-[min(100%,780px)] md:max-w-[min(58vw,780px)]">
               <div
-                className="font-mono-tech rmt-rise text-[11px] uppercase tracking-[0.14em]"
+                className="font-mono-tech rmt-rise text-[10px] uppercase tracking-[0.11em] md:text-[11px] md:tracking-[0.14em]"
                 style={{ animationDelay: '0.15s' }}
               >
                 {BUSINESS_INFO.name} — {BUSINESS_INFO.tagline}
               </div>
 
               <h1
-                className="font-display rmt-rise my-3 text-[clamp(40px,5.8vw,84px)] font-semibold uppercase leading-[0.95] tracking-[0.005em]"
+                className="font-display rmt-rise my-3 text-[clamp(36px,10vw,48px)] font-semibold uppercase leading-[0.98] tracking-[0.005em] md:text-[clamp(40px,5.8vw,84px)] md:leading-[0.95]"
                 style={{ animationDelay: '0.25s' }}
               >
                 Your Complete Marketing Partner.
               </h1>
 
               <p
-                className="font-editorial rmt-rise mb-4 inline-block text-[clamp(19px,1.9vw,27px)] italic rmt-tag-highlight"
+                className="font-editorial rmt-rise mb-3 inline-block text-[19px] italic rmt-tag-highlight md:mb-4 md:text-[clamp(19px,1.9vw,27px)]"
                 style={{ animationDelay: '0.35s' }}
               >
                 From Branding to Lead Generation
               </p>
 
               <p
-                className="rmt-rise mb-6 max-w-[560px] text-[15px] leading-[1.6] text-[#09234A]/75 md:text-[17px]"
+                className="rmt-rise mb-4 max-w-[560px] text-[14px] leading-[1.6] text-[#09234A]/75 md:mb-6 md:text-[17px]"
                 style={{ animationDelay: '0.45s' }}
               >
                 We help ambitious businesses build stronger brands, reach more customers and generate a consistent pipeline of quality leads. Strategy, technology and marketing work together to create measurable growth.
               </p>
 
               <div
-                className="rmt-rise flex flex-wrap items-center gap-4"
+                className="rmt-rise flex flex-wrap items-center gap-3 md:gap-4"
                 style={{ animationDelay: '0.55s' }}
               >
                 <button
                   type="button"
                   onClick={goGallery}
-                  className="font-display inline-flex h-14 items-center gap-2 rounded-full bg-[#09234A] px-7 text-[16px] font-medium uppercase tracking-[0.15em] text-[#F8F7F3] transition hover:translate-x-1 hover:bg-[#2a2640] md:px-9 md:text-[18px]"
+                  className="font-display inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#09234A] px-5 text-center text-[13px] font-medium uppercase tracking-[0.09em] text-[#F8F7F3] transition hover:translate-x-1 hover:bg-[#2a2640] md:h-14 md:w-auto md:px-9 md:text-[18px] md:tracking-[0.15em]"
                 >
                   Start — Explore Our Services
                   <ArrowRight className="h-4 w-4" />
@@ -336,30 +338,42 @@ export function RainbowExperience() {
                 <button
                   type="button"
                   onClick={() => openInquiry()}
-                  className="font-mono-tech border-b border-[#09234A] pb-0.5 text-[11.5px] uppercase tracking-[0.12em] transition hover:opacity-70"
+                  className="font-mono-tech border-b border-[#09234A] pb-0.5 text-[10px] uppercase tracking-[0.1em] transition hover:opacity-70 md:text-[11.5px] md:tracking-[0.12em]"
                 >
                   Let&apos;s Work Together
                 </button>
               </div>
             </div>
+
+            <div className="pointer-events-auto mt-5 grid grid-cols-3 gap-2 md:hidden">
+              {[
+                { label: 'Marketing', service: 'Social Media Marketing (Organic Growth)' },
+                { label: 'Web & Apps', service: 'Website Development' },
+                { label: 'AI & Automation', service: 'AI & Business Automation' },
+              ].map((item) => (
+                <button key={item.label} type="button" onClick={() => openInquiry(item.service)} className="min-h-16 rounded-xl border border-[#09234A]/15 bg-white/75 px-2 py-3 text-left text-[11px] font-semibold leading-4 shadow-sm">
+                  {item.label}<span className="mt-1 block text-[9px] font-normal uppercase tracking-wide text-[#09234A]/60">Ask about it</span>
+                </button>
+              ))}
+            </div>
           </section>
 
           {/* Hero Bottom Trust & Contact Bar */}
-          <div className="fixed bottom-4 left-5 right-8 z-10 flex flex-wrap items-center justify-between gap-3 md:bottom-6 md:left-11">
-            <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#09234A]/70">
+          <div className="fixed bottom-0 left-0 right-0 z-20 flex items-center justify-center gap-4 border-t border-[#09234A]/10 bg-[#F8F7F3]/95 px-4 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur md:bottom-6 md:left-11 md:right-8 md:justify-between md:gap-3 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
+            <div className="font-mono-tech hidden text-[10.5px] uppercase tracking-[0.12em] text-[#09234A]/70 md:block">
               {BUSINESS_INFO.motto}
             </div>
-            <div className="font-mono-tech flex flex-wrap items-center gap-4 text-[10.5px] uppercase tracking-[0.1em]">
+            <div className="font-mono-tech flex flex-wrap items-center justify-center gap-5 text-[10px] uppercase tracking-[0.08em] md:gap-4 md:text-[10.5px] md:tracking-[0.1em]">
               <a
                 href={BUSINESS_INFO.phoneHref}
                 className="inline-flex items-center gap-1.5 hover:underline"
               >
                 <Phone className="h-3 w-3" />
-                {BUSINESS_INFO.phoneDisplay}
+                <span className="md:hidden">Call us</span><span className="hidden md:inline">{BUSINESS_INFO.phoneDisplay}</span>
               </a>
               <a
                 href={`mailto:${BUSINESS_INFO.email}`}
-                className="inline-flex items-center gap-1.5 hover:underline"
+                className="hidden items-center gap-1.5 hover:underline md:inline-flex"
               >
                 <Mail className="h-3 w-3" />
                 {BUSINESS_INFO.email}
@@ -379,7 +393,7 @@ export function RainbowExperience() {
           {/* Drum scroll progress bar */}
           <div
             aria-hidden="true"
-            className="fixed right-3.5 top-1/2 z-10 h-[36vh] w-[3px] -translate-y-1/2 rounded bg-[#09234A]/15"
+            className="fixed right-3.5 top-1/2 z-10 hidden h-[36vh] w-[3px] -translate-y-1/2 rounded bg-[#09234A]/15 md:block"
           >
             <div
               ref={progressBarRef}
