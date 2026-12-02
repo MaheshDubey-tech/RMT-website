@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rainbow Media Tech — Your Growth Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{--w:#F7F0E4;--ink:#3A3550;--i6:rgba(58,53,80,.6);--i3:rgba(58,53,80,.35);--pg:#FAF4E8;--dr:#F9E3DF;--u:min(100vw/1440,100vh/900);--sf:"Newsreader",Georgia,serif;--mo:"DM Mono",ui-monospace,monospace;--cd:"Oswald","Arial Narrow",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--w:#F7F0E4}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--w);color:var(--ink);font-family:var(--sf);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none;cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#veil{position:fixed;inset:0;background:var(--w);z-index:50;pointer-events:none;transition:opacity .6s}
+.nav{position:fixed;top:0;left:0;right:0;height:max(52px,58*var(--u));display:flex;align-items:center;padding:0 max(16px,27*var(--u));z-index:30;transition:background .3s}
+.nav.pg{background:var(--pg);box-shadow:0 1px rgba(58,53,80,.15)}
+.logo{font-weight:500;font-size:max(17px,21*var(--u));margin-right:max(20px,36*var(--u))}
+.nav nav{display:flex;gap:max(14px,22*var(--u));font-size:max(14px,14*var(--u))}.nav nav a{min-height:24px;display:flex;align-items:center;opacity:.85}.nav nav a:hover{opacity:1}
+.pill{margin-left:auto;border:1px solid var(--i3);border-radius:99px;padding:7px 14px;font:max(11px,11*var(--u)) var(--mo);letter-spacing:.1em;text-transform:uppercase}
+.pill:hover{background:var(--ink);color:var(--w)}
+.rise{animation:rs 1s cubic-bezier(.2,.7,.2,1) backwards}@keyframes rs{from{transform:translateY(24px);opacity:0}}
+.k{font:max(11px,11.5*var(--u)) var(--mo);letter-spacing:.14em;text-transform:uppercase}
+#start{position:fixed;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:center;padding:60px max(20px,45*var(--u)) 0;transition:opacity .4s}
+#start.off{opacity:0;visibility:hidden}#start>*{pointer-events:auto;max-width:min(58vw,820px)}
+h1{font:600 max(38px,84*var(--u))/.95 var(--cd);text-transform:uppercase;margin:14px 0 14px;letter-spacing:.005em}
+.tag{font:italic max(19px,27*var(--u)) var(--sf);margin:0 0 14px;background:linear-gradient(transparent 58%,#FBE46D 58%);display:inline-block;padding:0 8px 0 4px}
+.ds{font-size:max(15px,17*var(--u));line-height:1.55;color:var(--i6);max-width:560px;margin:0 0 26px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.go{background:var(--ink);color:var(--w);font:500 max(16px,19*var(--u)) var(--cd);letter-spacing:.16em;text-transform:uppercase;padding:0 34px;height:56px;border-radius:99px;transition:background .25s,transform .25s}.go:hover{background:#2a2640;transform:translateX(4px)}
+.ln{font:max(11px,11.5*var(--u)) var(--mo);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.foot{position:fixed;left:max(20px,45*var(--u));bottom:max(16px,26*var(--u));font:max(11px,11*var(--u)) var(--mo);letter-spacing:.12em;text-transform:uppercase;color:var(--i6)}
+#gui{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#gui.on{opacity:1;visibility:visible}#gui>*{position:absolute}
+.ar{left:max(16px,27*var(--u));top:max(110px,262*var(--u));display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+.ar button{width:max(44px,50*var(--u));height:max(44px,50*var(--u));border:1.5px solid var(--ink);border-radius:50%;font-size:20px;transition:.25s}.ar button:hover{background:var(--ink);color:var(--w)}
+.hint{left:max(16px,27*var(--u));bottom:max(110px,200*var(--u));text-align:left;font:max(11px,10*var(--u)) var(--mo);letter-spacing:.12em;line-height:1.65;text-transform:uppercase}
+.cap{right:max(14px,25*var(--u));bottom:max(24px,30*var(--u));text-align:right}.cap .k{margin:0 3px 10px 0;pointer-events:auto}
+.cap h2{margin:0;font:600 min(23.5vw,170*var(--u)) / .82 var(--cd);letter-spacing:.005em;white-space:nowrap;transform:scaleX(.855);transform-origin:100% 100%;text-transform:uppercase}
+.cap .ln{pointer-events:auto;display:inline-block;margin-top:14px}
+
+@media(max-width:819px){.nav nav{display:none}.cap h2{white-space:normal;line-height:.84;font-size:min(23.5vw,19vh);transform:none}.hint{top:62px;bottom:auto;left:16px;text-align:left}.cap{bottom:84px}.ar{top:auto;bottom:24px;flex-direction:row}}
+#page{position:fixed;inset:0;z-index:15;background:var(--pg);overflow:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#page.on{opacity:1;visibility:visible}
+.pw{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;max-width:1100px;margin:0 auto;padding:110px 24px 60px}
+.pw img{width:100%;max-width:360px;position:sticky;top:100px;box-shadow:0 0 0 10px #F6EAD8,0 2px 10px 10px rgba(58,53,80,.06);margin:10px;aspect-ratio:480/646}
+.pw h2{font:600 max(34px,46*var(--u)) var(--cd);text-transform:uppercase;margin:8px 0 12px;line-height:1}
+.pw p{font-size:16px;line-height:1.6;color:var(--i6);max-width:560px}.pw ul{padding:0;list-style:none;border-top:1px solid var(--i3);margin:24px 0 28px;max-width:560px}
+.pw li{padding:11px 0;border-bottom:1px solid var(--i3);font-size:15.5px}.pw li:before{content:"+  ";font-family:var(--mo);color:var(--i6)}
+.pw .go{width:100%;max-width:560px}.pf{grid-column:1/-1;text-align:center;font:12px var(--mo);letter-spacing:.1em;color:var(--i6);margin-top:30px;text-transform:uppercase}
+@media(max-width:819px){.pw{grid-template-columns:1fr}.pw img{position:static}}
+#dw{position:fixed;top:0;right:0;bottom:0;width:min(92vw,430px);z-index:40;background:var(--dr);padding:26px 28px;overflow:auto;transform:translateX(101%);transition:transform .45s cubic-bezier(.1,.85,.2,1)}#dw.on{transform:none}
+#dw h3{font:600 28px/1.05 var(--cd);text-transform:uppercase;margin:0 30px 10px 0}#dx{position:absolute;right:20px;top:18px;font-size:28px;width:32px;height:32px}
+#dw p{font-size:14px;line-height:1.5;color:var(--i6)}#fm{display:grid;gap:10px}
+#fm input,#fm select,#fm textarea{background:rgba(255,255,255,.5);border:1px solid var(--i3);border-radius:6px;padding:10px 12px;font-size:14px;width:100%}
+#fm label{font:10.5px var(--mo);letter-spacing:.1em;text-transform:uppercase}#fm textarea{min-height:96px}#fm select[multiple]{height:112px}
+.bar{position:fixed;right:14px;top:50%;height:36vh;width:3px;margin-top:-18vh;background:rgba(58,53,80,.15);border-radius:3px;z-index:12}.bar i{position:absolute;left:0;width:100%;height:22%;background:var(--ink);border-radius:3px}
+.pw details{border-bottom:1px solid var(--i3);max-width:560px}.pw summary{padding:12px 0;cursor:pointer;font-size:15.5px;list-style:none;display:flex;justify-content:space-between}.pw summary:after{content:"+";font-family:var(--mo)}.pw details[open] summary:after{content:"–"}.pw details p{margin:0 0 14px;font-size:14.5px}
+.mt{display:flex;gap:18px;align-items:center;font:11px var(--mo);letter-spacing:.1em;text-transform:uppercase}
+#cb{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;background:#EFE5D2;padding:30px;border-radius:4px}#cb h3,#ls h2{font:600 max(26px,38*var(--u)) var(--cd);text-transform:uppercase;margin:0}#cb h3{grid-column:1/-1}
+#cb a,#lg2 a{display:block;cursor:pointer}#cb img,#lg2 img{width:100%;position:static;box-shadow:0 0 0 7px #F6EAD8;margin:7px 0 14px;max-width:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}#cb a:hover img,#lg2 a:hover img{transform:translateY(-4px)}#cb b,#lg2 b{display:block;font-weight:500;font-size:15px}#cb span,#lg2 span{font:11px var(--mo);color:var(--i6)}
+#ls{position:fixed;inset:0;z-index:14;background:var(--pg);overflow:auto;padding:110px 48px 80px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#ls.on{opacity:1;visibility:visible}#lg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:46px 30px;margin-top:30px}
+@media(max-width:819px){#cb{grid-template-columns:repeat(2,1fr)}#ls{padding:80px 20px}}
+#pcl{position:fixed;top:66px;left:16px;z-index:16;background:var(--pg);border:1px solid var(--i3)!important;border-radius:99px;padding:7px 14px!important;margin:0!important}
+</style></head><body>
+<div id="veil"></div>
+<header class="nav"><a class="logo" id="lg">Rainbow Media Tech</a><nav><a id="nH">Home</a><a id="nS">Gallery</a><a id="nL">List</a><a id="nC">Contact</a></nav><button class="pill" id="nP">Let's Work Together</button></header>
+<section id="start">
+<div class="k rise" style="animation-delay:.3s">Rainbow Media Tech — Your Growth Partner</div>
+<h1 class="rise" style="animation-delay:.4s">Transforming Ideas Into Digital Success.</h1>
+<p class="tag rise" style="animation-delay:.5s">Your Growth Partner.</p>
+<p class="ds rise" style="animation-delay:.6s">At Rainbow Media Tech, we combine creativity, technology and intelligent strategies to help businesses grow, innovate and succeed in the digital world. From powerful digital experiences to impactful marketing campaigns, we turn your vision into reality.</p>
+<div class="row rise" style="animation-delay:.7s"><button class="go" id="go">Start — Explore Our Services →</button><button class="ln" id="wt">Let's Work Together</button></div>
+</section>
+<div class="foot">You Dream. We Create. Together, We Grow.</div>
+<div id="gui"><div class="ar"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div>
+<div class="hint"><div id="h1">Scroll or drag to walk round</div><div id="h2">Click a card to look closer</div></div>
+<div class="cap"><div class="k">You Dream. We Create. Together, We Grow.</div><h2>Our Services</h2><button class="ln" id="cl">Let's Grow Together →</button></div></div>
+<section id="page"><div class="pw"><img id="pi" alt=""><div><button class="ln" id="pcl" style="margin-bottom:18px">← Back to the gallery</button><div class="k" id="pk"></div><h2 id="pt"></h2><p id="pd"></p><ul id="pl"></ul><div id="ac"></div><div class="row" style="margin:26px 0 22px"><button class="go" id="pb">Let's Grow Together →</button></div><div class="mt"><button id="pq">← Prev</button><span id="pc"></span><button id="px">Next →</button></div></div><div id="cb"></div>
+<div class="pf">Rainbow Media Tech — Your Growth Partner.<br>Empowering businesses through creativity, technology and innovation.</div></div></section>
+<section id="ls"><h2>Rainbow Media Tech — All Services &amp; Info</h2><div id="lg2"></div></section><div class="bar"><i id="th"></i></div><aside id="dw"><button id="dx" aria-label="Close">×</button><h3>Your Next Big Idea Starts Here.</h3>
+<p>Looking to grow your business, build a digital product or transform your online presence? Let's work together to create something extraordinary.</p>
+<p class="k">[Business email — add here] · [Business phone — add here]</p>
+<form id="fm"><label>Name<input required name="n"></label><label>Company name<input name="c"></label><label>Email<input type="email" required name="e"></label><label>Phone number<input type="tel" name="p"></label>
+<label>Required services<select id="sv" multiple></select></label>
+<label>Estimated budget<select><option>[Budget range 1 — add here]</option><option>[Budget range 2 — add here]</option><option>[Budget range 3 — add here]</option><option>Let's discuss</option></select></label>
+<label>Project description<textarea name="d"></textarea></label><button class="go" style="width:100%">Let's Grow Together →</button></form>
+<p id="ok" hidden>Thank you! Your inquiry is ready. This demo has no backend yet — connect the form to your email or CRM to receive submissions.</p></aside>
+<script type="module">
+import*as T from 'three';
+const $=s=>document.querySelector(s),PI=Math.PI,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=[
+['01','Digital Marketing','Amplify your brand, reach the right audience and turn digital engagement into meaningful business growth.','Search Engine Optimization (SEO)|Social Media Marketing|Google and Meta Advertising|Content Marketing|Brand Strategy|Lead Generation|Campaign Management'],
+['02','App Development','Transform your ideas into intuitive, reliable and scalable mobile applications designed around your business objectives.','Android App Development|iOS App Development|Cross-Platform Applications|Custom Business Applications|Mobile UI/UX Design|App Maintenance and Support'],
+['03','Web Development','Build powerful, secure and scalable web applications that simplify operations and deliver seamless digital experiences.','Full-Stack Development|Custom Web Applications|SaaS Platforms|Backend Development|API Development and Integration|Business Management Dashboards|Database Solutions'],
+['04','Software Consultancy','Make informed technology decisions with strategic guidance and customized software solutions aligned with your business requirements.','Technology Consulting|Software Architecture|Digital Transformation|Custom Software Solutions|Business Process Optimization|System Integration|Technology Roadmaps'],
+['05','AI and Automation','Harness the power of artificial intelligence and automation to reduce manual work, improve productivity and unlock new business opportunities.','AI-Powered Chatbots|Intelligent AI Agents|Voice Agents|Workflow Automation|Business Process Automation|AI Integration|Automated Customer Support|Intelligent Data Processing'],
+['06','Website Development','Create visually compelling, responsive and high-performing websites that establish credibility and convert visitors into customers.','Corporate Websites|E-commerce Websites|Landing Pages|Portfolio Websites|Custom Website Design|CMS Development|Website Maintenance and Optimization'],
+['07','Video and Reels',"Bring your brand's story to life through engaging visual content that captures attention and creates meaningful connections.",'Instagram Reels|Promotional Videos|Corporate Videos|Product Showcase Videos|Social Media Content|Motion Graphics|Video Editing|Brand Storytelling'],
+['08','About Us','Rainbow Media Tech is a multidisciplinary digital solutions company dedicated to empowering businesses through innovative technology, creative marketing and intelligent automation.<br><br>We believe that every business deserves a strong digital presence and the right technology to achieve sustainable growth. Our approach brings strategy, design, development and creativity together under one roof.<br><br>Whether you are a startup building your digital identity or an established business looking to scale, we are committed to being your trusted growth partner.',''],
+['09','Mission & Vision','<b>Our Mission.</b> To empower businesses with accessible, innovative and impactful digital solutions that drive meaningful and sustainable growth.<br><br><b>Our Vision.</b> To become a trusted digital growth partner for businesses by bridging the gap between creativity, technology and business success.',''],
+['10','Core Values','What guides every project we take on.','Innovation — Continuously exploring better ways to solve business challenges.|Creativity — Turning original ideas into impactful experiences.|Integrity — Building relationships through transparency and trust.|Quality — Prioritizing excellence in every solution.|Collaboration — Growing together with our clients.|Customer-Centricity — Keeping business objectives at the heart of every decision.'],
+['11','Why Choose Us','Everything You Need. One Growth Partner.','Comprehensive digital solutions under one roof.|Customized strategies for individual business needs.|Creativity backed by technology.|Modern AI and automation capabilities.|Scalable and future-ready solutions.|Business growth-oriented approach.|Commitment to long-term collaboration.'],
+['12','Our Process','Five steps from first conversation to continuous growth.','01 Discover — We understand your business, challenges, audience and objectives.|02 Strategize — We develop a customized roadmap aligned with your vision.|03 Create — We bring your ideas to life through creativity, design and technology.|04 Launch — We test, refine and deliver your digital solution.|05 Grow — We continuously optimize and explore opportunities for further growth.'],
+['13','Industries','Industries We Can Serve.','Startups and Entrepreneurs|Small and Medium Businesses|Retail and E-commerce|Education|Healthcare|Real Estate|Hospitality|Professional Services|Corporate Enterprises']
+].map(c=>({n:c[0],t:c[1],d:c[2],l:c[3]?c[3].split('|'):[]}));
+const P=[['#FBE46D','#3A3550'],['#E3D8C8','#3A3550'],['#F7D2D1','#2E2925'],['#3A3550','#FBE46D'],['#B9AEA2','#2E2925'],['#FCEB93','#3A3550']],RB=['#F28B82','#FBC85D','#8FD3B6','#7FB2EC','#B79CE8'];
+const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputColorSpace=T.SRGBColorSpace;document.body.prepend(ren.domElement);
+const sc=new T.Scene();sc.background=new T.Color('#F7F0E4');const cam=new T.PerspectiveCamera(33.4,1,.3,100);
+const drum=new T.Group(),ring=new T.Group();sc.add(drum,ring);ring.visible=false;
+const an=ren.capabilities.getMaxAnisotropy(),tex=k=>{const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=an;return t},mb=o=>new T.MeshBasicMaterial(o);
+function icon(x,i,cx,cy,r,fg,bg){x.fillStyle=fg;x.beginPath();x.arc(cx,cy,r,0,2*PI);x.fill();x.strokeStyle=x.fillStyle=bg;x.lineWidth=r*.1;x.lineCap='round';const a=r*.5,R=(u,v,w,h,q)=>{x.beginPath();x.roundRect(cx+u*a,cy+v*a,w*a,h*a,q*a);x.stroke()},L=(p,q,u,v)=>{x.beginPath();x.moveTo(cx+p*a,cy+q*a);x.lineTo(cx+u*a,cy+v*a);x.stroke()},O=(u,v,q)=>{x.beginPath();x.arc(cx+u*a,cy+v*a,q*a,0,2*PI)};
+if(i==0){[[-1,.2,.4,.8],[-.3,-.3,.4,1.3],[.4,-.8,.4,1.8]].forEach(b=>x.fillRect(cx+b[0]*a,cy+b[1]*a,b[2]*a,b[3]*a))}
+else if(i==1){R(-.6,-1,1.2,2,.2);x.fillRect(cx-.1*a,cy+.6*a,.2*a,.2*a)}
+else if(i==2){R(-1,-.8,2,1.6,.15);L(-1,-.3,1,-.3)}
+else if(i==3){O(0,-.2,.7);x.stroke();x.fillRect(cx-.35*a,cy+.7*a,.7*a,.25*a)}
+else if(i==4){R(-.9,-.6,1.8,1.4,.3);O(-.4,.1,.15);x.fill();O(.4,.1,.15);x.fill();L(0,-.6,0,-1)}
+else if(i==5){O(0,0,.9);x.stroke();x.beginPath();x.ellipse(cx,cy,.4*a,.9*a,0,0,2*PI);x.stroke();L(-.9,0,.9,0)}
+else if(i==6){R(-1,-.7,2,1.4,.3);x.beginPath();x.moveTo(cx-.3*a,cy-.35*a);x.lineTo(cx+.4*a,cy);x.lineTo(cx-.3*a,cy+.35*a);x.fill()}
+else{x.font=`600 ${r*1.1}px Oswald`;x.textAlign='center';x.fillText('+',cx,cy+r*.38);x.textAlign='left'}}
+function cardP(i,w,h,nc){const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d'),[bg,fg]=P[i%P.length],s=w/512,c=C[i];
+x.fillStyle=bg;x.fillRect(0,0,w,h);RB.forEach((r,j)=>{x.fillStyle=r;x.fillRect(0,h-46*s+j*9*s,w,9*s)});
+x.fillStyle=fg;x.font=`500 ${26*s}px "DM Mono"`;x.fillText(c.n,36*s,60*s);x.textAlign='right';x.font=`400 ${15*s}px "DM Mono"`;x.fillText('RAINBOW MEDIA TECH',w-36*s,58*s);x.textAlign='left';
+icon(x,i,w/2,150*s,50*s,fg,bg);x.fillStyle=fg;
+const ws=c.t.toUpperCase().split(' ');let z=78*s;const f=()=>x.font=`600 ${z}px Oswald`;f();while(Math.max(...ws.map(q=>x.measureText(q).width))>w-72*s){z-=3;f()}
+ws.forEach((q,j)=>x.fillText(q,36*s,236*s+z*.95*(j+1)));
+let y=236*s+z*.95*ws.length+32*s,t=c.d.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(t.length>110)t=t.slice(0,107).trim()+'…';
+x.font=`400 ${21*s}px Newsreader`;let ln='',n=0;for(const q of t.split(' ')){const u=ln?ln+' '+q:q;if(x.measureText(u).width>w-72*s&&ln){x.fillText(ln,36*s,y);y+=26*s;ln=q;if(++n>=3)break}else ln=u}if(n<3)x.fillText(ln,36*s,y);
+if(ws.length<3){y+=30*s;x.font=`400 ${15*s}px "DM Mono"`;c.l.slice(0,2).forEach(b=>{x.fillText('+ '+(b.length>34?b.slice(0,33)+'…':b),36*s,y);y+=24*s})}
+x.font=`500 ${17*s}px "DM Mono"`;nc||x.fillText('CLICK TO OPEN  →',36*s,h-62*s);return k}
+function card(i,w,h,n){if(h>w)return cardP(i,w,h,n);const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d'),[bg,fg]=P[i%P.length],s=w/512,c=C[i],por=h>w;
+x.fillStyle=bg;x.fillRect(0,0,w,h);x.lineWidth=w*(por?.045:.06);RB.forEach((r,j)=>{x.beginPath();x.arc(w/2,h*1.02,w*((por?.34:.46)-j*(por?.05:.07)),PI,0);x.strokeStyle=r;x.stroke()});
+x.fillStyle=fg;x.font=`500 ${28*s}px "DM Mono"`;x.fillText(c.n,36*s,64*s);x.textAlign='right';x.font=`400 ${17*s}px "DM Mono"`;x.fillText('RAINBOW MEDIA TECH',w-36*s,62*s);x.textAlign='left';
+const ws=c.t.toUpperCase().split(' ');let z=(por?84:100)*s;const f=()=>x.font=`600 ${z}px Oswald`;f();while(Math.max(...ws.map(q=>x.measureText(q).width))>w-72*s){z-=3;f()}
+ws.forEach((q,j)=>x.fillText(q,36*s,120*s+z*.95*(j+1)));
+if(por){let y=120*s+z*.95*ws.length+34*s,t=c.d.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(t.length>150)t=t.slice(0,147).trim()+'…';x.font=`400 ${20*s}px Newsreader`;x.globalAlpha=.88;let ln='',n=0;for(const q of t.split(' ')){const u=ln?ln+' '+q:q;if(x.measureText(u).width>w-72*s&&ln){x.fillText(ln,36*s,y);y+=25*s;ln=q;if(++n>=4)break}else ln=u}if(n<4)x.fillText(ln,36*s,y);y+=30*s;x.font=`400 ${15*s}px "DM Mono"`;c.l.slice(0,3).forEach(b=>{x.fillText('+ '+(b.length>33?b.slice(0,32)+'…':b),36*s,y);y+=23*s});x.globalAlpha=1}
+return k}
+const lay=()=>{const w=innerWidth,h=innerHeight,p=w<820&&w<h,k=p?Math.min((h-92)/900,.46*w/282):Math.min(h/900,.3*w/282);ren.setSize(w,h);cam.fov=mode==='start'?33.4:(w<h?70:56);cam.aspect=w/h;cam.updateProjectionMatrix();drum.scale.setScalar(k);drum.traverse(o=>{if(o.material){o.material.transparent=p;o.material.opacity=p?.85:1;o.material.needsUpdate=true}});drum.position.set(p?.27*9*w/h:.2076*9*w/h,p?-46/h*9:0,-6.98*k)};
+let mode='start',th=0,tg=0,cur=null,gl=null,foc=null,ang=0,at=0;
+const sm=matchMedia('(max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px)'),pt=()=>innerWidth<innerHeight,ST=2*PI/36;
+const D=()=>.14+(pt()&&sm.matches?.9*ST:0),walk=t=>pt()?{th:t,r:15.4,yaw:-.42,y:1.9,pitch:-.1}:{th:t,r:15.6,yaw:-.3,y:1.92,pitch:-.12};
+const PW=1.36,PH=PW*763/567,PY=1.95,focus=(a,o)=>{const p=pt();return{th:a,r:o?18-(p?5.2:4.26):12.2+(p?5.2:4.26),yaw:o?PI/2:-PI/2,y:PY-(p?1.05:.52),pitch:0}};
+const hits=[],imgs=[],pim=[];
+function vg(st){const k=document.createElement('canvas');k.width=4;k.height=256;const x=k.getContext('2d'),g=x.createLinearGradient(0,0,0,256);st.forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;x.fillRect(0,0,4,256);return tex(k)}
+function build(){
+for(let i=0;i<12;i++){const p=new T.Group();p.rotation.x=i*PI/6;const m=new T.Mesh(new T.PlaneGeometry(2.82,2.82),mb({map:tex(card(i,512,512))}));m.position.z=6.98;p.add(m);drum.add(p)}
+const ow=new T.Mesh(new T.CylinderGeometry(18,18,6.2,160,1,true),mb({map:vg([[0,'#EDE3D2'],[.2,'#F6EEDF'],[.6,'#F6EEDF'],[.86,'#F2E8D6'],[1,'#E6D8C2']]),side:T.BackSide}));ow.position.y=3.1;
+const ip=new T.Mesh(new T.CylinderGeometry(12.2,12.2,6.2,120,1,true),mb({map:vg([[0,'#F0E6D4'],[.3,'#F9F2E4'],[.8,'#F6EEDD'],[1,'#E9DCC6']])}));ip.position.y=3.1;
+const fk=document.createElement('canvas');fk.width=fk.height=1024;const fx=fk.getContext('2d'),fg=fx.createRadialGradient(512,512,512*12.2/18,512,512,512);[[0,'#EDD6B0'],[.55,'#F3E1C3'],[1,'#EFDAB8']].forEach(([o,c])=>fg.addColorStop(o,c));fx.fillStyle=fg;fx.fillRect(0,0,1024,1024);
+const fl=new T.Mesh(new T.CircleGeometry(18,160),mb({map:tex(fk)}));fl.rotation.x=-PI/2;const ce=new T.Mesh(new T.CircleGeometry(18,160),mb({color:0xF4ECDD,side:T.BackSide}));ce.rotation.x=-PI/2;ce.position.y=6.2;ring.add(ow,ip,fl,ce);
+const fr=new T.BoxGeometry(PW+.07,PH+.07,.06),fm=mb({color:0xD3AA72}),pg=new T.PlaneGeometry(PW,PH),pt_=C.map((c,i)=>{const k=card(i,480,646);imgs.push(k.toDataURL('image/jpeg',.88));pim.push(card(i,480,646,1).toDataURL('image/jpeg',.88));return tex(k)});
+const lg=new T.PlaneGeometry(.92,.92*260/640),lt=C.map((c,i)=>{const k=document.createElement('canvas');k.width=640;k.height=260;const x=k.getContext('2d');x.fillStyle='#3A3550';x.font='500 50px Newsreader';x.fillText(c.t,30,82);x.font='italic 400 40px Newsreader';x.fillText(i<7?'Service':'About us',30,142);x.globalAlpha=.7;x.font='400 28px "DM Mono"';x.fillText(c.n+' · RAINBOW MEDIA TECH',30,208);return tex(k)}),hang=(a,r,o,i)=>{const g=new T.Group();g.position.set(r*Math.cos(a),0,r*Math.sin(a));g.lookAt(o?0:g.position.x*2,0,o?0:g.position.z*2);const f=new T.Group();[[0,PH/2+.0175,PW+.07,.035],[0,-PH/2-.0175,PW+.07,.035],[-PW/2-.0175,0,.035,PH],[PW/2+.0175,0,.035,PH]].forEach(([x,y,w,h])=>{const b=new T.Mesh(new T.BoxGeometry(w,h,.08),fm);b.position.set(x,y,0);f.add(b)});f.position.set(0,PY,.04);const m=new T.Mesh(pg,mb({map:pt_[i%13],side:T.DoubleSide}));m.position.set(0,PY,.05);m.userData={a,o,i:i%13};const l=new T.Mesh(lg,mb({map:lt[i%13],transparent:true,depthWrite:false}));l.position.set(-PW/2+.46,PY-PH/2-.42,.04);g.add(f,m,l);ring.add(g);hits.push(m)};
+for(let s=0;s<36;s++)hang(s*ST,17.98,1,s);for(let k=0;k<24;k++)hang((k+.5)*2*PI/24,12.22,0,k+4)}
+function setCam(p){const c=Math.cos(p.th),s=Math.sin(p.th),cy=Math.cos(p.yaw),sy=Math.sin(p.yaw);cam.position.set(p.r*c,p.y,p.r*s);cam.lookAt(cam.position.x+cy*s+sy*c,p.y+p.pitch,cam.position.z-cy*c+sy*s)}
+const E=[t=>1-(1-t)**4,t=>1-(1-t)**2,t=>1-(1-t)**3];
+const glide=(to,done,dur=950,e=E)=>{gl={f:{...cur},t:to,s:performance.now(),done,dur:rm?0:dur,e}};
+let last=performance.now(),pp='focus',pm='walk',ci=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.05);last=now;
+if(mode==='start'){at+=dt*3;ang+=(at-ang)*(1-Math.exp(-dt/.18));if(rm)ang=at;drum.rotation.x=-ang*PI/180;$('#th').style.top=((ang%360+360)%360/360*78)+'%'}
+else{if(gl){const u=gl.dur?Math.min(1,(now-gl.s)/gl.dur):1,g=(j,k)=>gl.f[k]+(gl.t[k]-gl.f[k])*(gl.e[j]||gl.e[0])(u);cur={th:g(0,'th'),yaw:g(1,'yaw'),r:g(2,'r'),y:g(2,'y'),pitch:g(2,'pitch')};if(u>=1){const d=gl.done;gl=null;d&&d()}}
+else if(mode==='walk'){th+=rm?tg-th:(tg-th)*(1-Math.exp(-dt/.36));cur=walk(th)}
+if(cur)setCam(cur)}
+ren.render(sc,cam)}
+const veil=$('#veil'),gui=$('#gui'),pg=$('#page'),dw=$('#dw');
+function enter(){if(mode!=='start')return;mode='busy';veil.style.opacity=1;setTimeout(()=>{drum.visible=false;ring.visible=true;sc.fog=new T.Fog('#F7F0E4',10,46);lay();$('#start').classList.add('off');document.querySelector('.foot').hidden=true;$('.bar').hidden=true;gui.classList.add('on');th=tg=D();const w=walk(th);cur={...w,th:th+.16,r:w.r-.35};glide(w,()=>mode='walk',1400,[t=>1-2**(-10*t)]);veil.style.opacity=0},rm?0:650)}
+function home(){dw.classList.remove('on');pg.classList.remove('on');$('#ls').classList.remove('on');$('.nav').classList.remove('pg');if(mode==='start')return;mode='busy';veil.style.opacity=1;setTimeout(()=>{mode='start';drum.visible=true;ring.visible=false;sc.fog=null;gui.classList.remove('on');$('#start').classList.remove('off');document.querySelector('.foot').hidden=false;$('.bar').hidden=false;lay();cam.position.set(0,0,15.1);cam.lookAt(0,0,0);veil.style.opacity=0},rm?0:650)}
+const hint=f=>{$('#h1').textContent=f?'Click the card to open it':'Scroll or drag to walk round';$('#h2').textContent=f?'Esc or click away to step back':'Click a card to look closer'};
+function zoom(m){foc=m;mode='busy';let a=m.userData.a;a+=2*PI*Math.round((cur.th-a)/(2*PI));glide(focus(a,m.userData.o),()=>{mode='focus';open(m.userData.i)});hint(1)}
+function back(){if(mode!=='focus')return;mode='busy';th=tg=cur.th;hint(0);glide(walk(th),()=>mode='walk')}
+function open(i){pp=mode==='page'?pp:mode;ci=i;const c=C[i];$('#pc').textContent=c.n+' / 13';$('#ac').innerHTML=[['Our Process',C[11].l.join('<br>')],['Why Choose Rainbow Media Tech',C[10].l.join('<br>')],['Core Values',C[9].l.join('<br>')],['Industries We Can Serve',C[12].l.join(' · ')]].map(a=>`<details><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');$('#cb').innerHTML='<h3>Get the collection</h3>'+[1,2,3,4].map(j=>{const n=(i+j)%13;return `<a data-i="${n}"><img src="${imgs[n]}"><b>${C[n].t}</b><span>${C[n].n}</span></a>`}).join('');$('#pi').src=pim[i];$('#pk').textContent=(i<7?'Service ':'')+c.n;$('#pt').textContent=c.t;$('#pd').innerHTML=c.d;$('#pl').innerHTML=c.l.map(x=>'<li>'+x+'</li>').join('');$('#pb').dataset.i=i;pg.scrollTop=0;pg.classList.add('on');$('.nav').classList.add('pg');gui.classList.remove('on');mode='page'}
+const ls=$('#ls');function closePg(){pg.classList.remove('on');mode=pp;if(pp==='list')return;$('.nav').classList.remove('pg');if(pp==='focus')gui.classList.add('on')}
+function showList(){pm=mode;ls.classList.add('on');$('.nav').classList.add('pg');gui.classList.remove('on');mode='list'}
+function hideList(){ls.classList.remove('on');$('.nav').classList.remove('pg');mode=pm;if(pm!=='start')gui.classList.add('on')}
+function gal(){dw.classList.remove('on');pg.classList.remove('on');ls.classList.remove('on');$('.nav').classList.remove('pg');if(mode==='page')mode=pp;if(mode==='list')mode=pm;if(mode==='start')return enter();gui.classList.add('on');back()}
+const op=e=>{const a=e.target.closest('a');a&&open(+a.dataset.i)};$('#lg2').onclick=$('#cb').onclick=op;$('#pq').onclick=()=>open((ci+12)%13);$('#px').onclick=()=>open((ci+1)%13);$('#pcl').onclick=()=>{closePg();back()};
+const sv=$('#sv');C.slice(0,7).forEach((c,i)=>sv.add(new Option(c.t,c.t)));
+function openDw(i){if(i!==undefined&&i<7)[...sv.options].forEach((o,j)=>o.selected=j==i);$('#fm').hidden=false;$('#ok').hidden=true;dw.classList.add('on')}
+$('#fm').onsubmit=e=>{e.preventDefault();e.target.hidden=true;$('#ok').hidden=false};
+$('#dx').onclick=()=>dw.classList.remove('on');
+function step(d){if(mode==='focus')return back();if(mode==='walk')tg=(Math.round((tg-D())/ST)-d)*ST+D()}
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+$('#go').onclick=enter;$('#nS').onclick=gal;$('#nL').onclick=()=>{if(mode==='page'){pg.classList.remove('on');mode=pp}if(mode!=='list'&&mode!=='busy')showList()};$('#nH').onclick=$('#lg').onclick=home;
+for(const s of['#nC','#nP','#wt','#cl'])$(s).onclick=()=>openDw();$('#pb').onclick=e=>openDw(+e.target.dataset.i);
+const rc=new T.Raycaster(),v=new T.Vector2(),cv=ren.domElement;let dr=null;
+const pick=e=>{v.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);rc.setFromCamera(v,cam);const h=rc.intersectObjects(hits)[0];return h&&h.object};
+cv.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,t:tg,a:at,m:0};cv.style.cursor='grabbing'});
+addEventListener('pointermove',e=>{if(!dr){if(mode==='walk'||mode==='focus')cv.style.cursor=pick(e)?'pointer':'grab';return}const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(!dr.m&&Math.hypot(dx,dy)>6)dr.m=1;if(!dr.m)return;
+if(mode==='start')at=dr.a-dy*.1;else if(mode==='focus')back();else if(mode==='walk')tg=dr.t+(Math.abs(dx)>Math.abs(dy)?dx:dy)*(sm.matches?.0042:.0022)});
+addEventListener('pointerup',e=>{cv.style.cursor='grab';if(dr&&!dr.m&&(mode==='walk'||mode==='focus')){const m=pick(e);if(mode==='focus'&&m===foc)open(m.userData.i);else if(m)zoom(m);else back()}dr=null});
+addEventListener('wheel',e=>{if(mode==='page'||mode==='list'||dw.classList.contains('on'))return;e.preventDefault();const d=e.deltaY*(e.deltaMode?33:1);if(mode==='start')at+=d*.09;else if(mode==='focus')back();else if(mode==='walk')tg-=d*.0016},{passive:false});
+addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'){dw.classList.contains('on')?dw.classList.remove('on'):mode==='page'?closePg():mode==='list'?hideList():back()}
+else if(dw.classList.contains('on')||mode==='page'||mode==='list')return;else if(k==='ArrowRight'||k==='ArrowDown')step(1);else if(k==='ArrowLeft'||k==='ArrowUp')step(-1)});
+addEventListener('resize',lay);
+Promise.race([Promise.all(['600 60px Oswald','500 30px "DM Mono"','italic 30px Newsreader'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3500))]).then(()=>{build();$('#lg2').innerHTML=C.map((c,i)=>`<a data-i="${i}"><img src="${imgs[i]}"><b>${c.t}</b><span>${c.n}</span></a>`).join('');lay();cam.position.set(0,0,15.1);cam.lookAt(0,0,0);requestAnimationFrame(loop);veil.style.transitionDuration='.9s';veil.style.opacity=0});
+</script></body></html>
