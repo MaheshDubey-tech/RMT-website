@@ -7,7 +7,7 @@ import {
   useRef,
 } from 'react';
 import * as THREE from 'three';
-import { CATALOG } from '@/data/catalog';
+import { CATALOG, SERVICE_ITEMS } from '@/data/catalog';
 import {
   renderPlaqueCanvas,
   renderPortraitCardCanvas,
@@ -139,7 +139,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       container.appendChild(canvas);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#F7F0E4');
+      scene.background = new THREE.Color('#F8F7F3');
       const camera = new THREE.PerspectiveCamera(33.4, 1, 0.3, 100);
       camera.position.set(0, 0, 15.1);
       camera.lookAt(0, 0, 0);
@@ -163,15 +163,16 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
         return t;
       };
 
-      // Build 13-card rotating drum on hero screen
-      const drumRadius = 7.54;
-      const drumGeom = track(new THREE.PlaneGeometry(2.82, 2.82));
-      for (let i = 0; i < CATALOG.length; i++) {
+      // The side drum rotates through every PDF service with enough room around each card.
+      const heroItems = SERVICE_ITEMS;
+      const drumRadius = 16.6;
+      const drumGeom = track(new THREE.PlaneGeometry(3, 3));
+      for (let i = 0; i < heroItems.length; i++) {
         const pivot = new THREE.Group();
-        pivot.rotation.x = (i * 2 * PI) / CATALOG.length;
+        pivot.rotation.x = (i * 2 * PI) / heroItems.length;
         const mat = track(
           new THREE.MeshBasicMaterial({
-            map: makeTex(renderSquareCardCanvas(CATALOG[i], i, 512, 512)),
+            map: makeTex(renderSquareCardCanvas(heroItems[i], i, 512, 512)),
           })
         );
         const mesh = new THREE.Mesh(drumGeom, mat);
@@ -227,14 +228,29 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       floorCanvas.width = floorCanvas.height = 1024;
       const fx = floorCanvas.getContext('2d');
       if (fx) {
-        const fg = fx.createRadialGradient(512, 512, (512 * 12.2) / 18, 512, 512, 512);
+        const fg = fx.createRadialGradient(512, 512, 180, 512, 512, 512);
         [
-          [0, '#EDD6B0'],
-          [0.55, '#F3E1C3'],
-          [1, '#EFDAB8'],
+          [0, '#17365F'],
+          [0.7, '#102B50'],
+          [1, '#0B2243'],
         ].forEach(([o, col]) => fg.addColorStop(o as number, col as string));
         fx.fillStyle = fg;
         fx.fillRect(0, 0, 1024, 1024);
+        // Low contrast diamond weave reads as carpet without turning into a tile grid.
+        fx.save();
+        fx.globalAlpha = 0.11;
+        fx.strokeStyle = '#D8B95B';
+        fx.lineWidth = 1.5;
+        for (let p = -1024; p <= 2048; p += 48) {
+          fx.beginPath(); fx.moveTo(p, 0); fx.lineTo(p + 1024, 1024); fx.stroke();
+          fx.beginPath(); fx.moveTo(p + 1024, 0); fx.lineTo(p, 1024); fx.stroke();
+        }
+        fx.restore();
+        fx.strokeStyle = 'rgba(216,185,91,0.55)';
+        fx.lineWidth = 8;
+        fx.beginPath(); fx.arc(512, 512, 505, 0, 2 * PI); fx.stroke();
+        fx.lineWidth = 2;
+        fx.beginPath(); fx.arc(512, 512, 488, 0, 2 * PI); fx.stroke();
       }
 
       const floor = new THREE.Mesh(
@@ -251,6 +267,78 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       ceiling.position.y = 6.2;
 
       ring.add(outerWall, innerPillar, floor, ceiling);
+
+      // Fine museum moulding keeps the pale stone walls within the navy and gold palette.
+      const moldingMaterial = track(new THREE.MeshBasicMaterial({ color: '#B89543' }));
+      const moldingGeometry = track(new THREE.TorusGeometry(18, 0.055, 8, 160));
+      const innerMoldingGeometry = track(new THREE.TorusGeometry(12.2, 0.045, 8, 120));
+      for (const y of [0.22, 0.42, 5.78, 5.98]) {
+        const outerTrim = new THREE.Mesh(moldingGeometry, moldingMaterial);
+        outerTrim.rotation.x = PI / 2;
+        outerTrim.position.y = y;
+        ring.add(outerTrim);
+      }
+      for (const y of [0.22, 5.98]) {
+        const innerTrim = new THREE.Mesh(innerMoldingGeometry, moldingMaterial);
+        innerTrim.rotation.x = PI / 2;
+        innerTrim.position.y = y;
+        ring.add(innerTrim);
+      }
+
+      const pilasterGeometry = track(new THREE.BoxGeometry(0.075, 5.3, 0.09));
+      const pilasterMaterial = track(new THREE.MeshBasicMaterial({ color: '#D7C58D' }));
+      for (let i = 0; i < 36; i++) {
+        const angle = (i + 0.5) * ST;
+        const pilaster = new THREE.Mesh(pilasterGeometry, pilasterMaterial);
+        pilaster.position.set(17.87 * Math.cos(angle), 3.1, 17.87 * Math.sin(angle));
+        pilaster.lookAt(0, 3.1, 0);
+        ring.add(pilaster);
+      }
+
+      // Pendant fixtures repeat around the rotunda, with warm gold rings and cut-glass drops.
+      const pendantStemGeometry = track(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 10));
+      const pendantRingGeometry = track(new THREE.TorusGeometry(0.9, 0.045, 8, 40));
+      const pendantInnerRingGeometry = track(new THREE.TorusGeometry(0.52, 0.032, 8, 32));
+      const pendantDropGeometry = track(new THREE.OctahedronGeometry(0.15, 0));
+      const pendantCenterGeometry = track(new THREE.SphereGeometry(0.2, 18, 14));
+      const pendantBowlGeometry = track(new THREE.CylinderGeometry(0.28, 0.42, 0.26, 18));
+      const pendantArmGeometry = track(new THREE.CylinderGeometry(0.018, 0.018, 0.7, 8));
+      const pendantGold = track(new THREE.MeshBasicMaterial({ color: '#C69B3C' }));
+      const pendantGlass = track(new THREE.MeshBasicMaterial({ color: '#F3C64E' }));
+      const pendantGlow = track(
+        new THREE.MeshBasicMaterial({ color: '#F8E7AE', transparent: true, opacity: 0.9 })
+      );
+      for (let i = 0; i < 8; i++) {
+        const angle = (i * 2 * PI) / 8;
+        const fixture = new THREE.Group();
+        fixture.position.set(15.55 * Math.cos(angle), 0, 15.55 * Math.sin(angle));
+        const stem = new THREE.Mesh(pendantStemGeometry, pendantGold);
+        stem.position.y = 5.72;
+        const outerRing = new THREE.Mesh(pendantRingGeometry, pendantGold);
+        outerRing.rotation.x = PI / 2;
+        outerRing.position.y = 5.35;
+        const innerRing = new THREE.Mesh(pendantInnerRingGeometry, pendantGold);
+        innerRing.rotation.x = PI / 2;
+        innerRing.position.y = 5.14;
+        const bowl = new THREE.Mesh(pendantBowlGeometry, pendantGlass);
+        bowl.position.y = 4.98;
+        const center = new THREE.Mesh(pendantCenterGeometry, pendantGlow);
+        center.position.y = 5.16;
+        fixture.add(stem, outerRing, innerRing, bowl, center);
+        for (let j = 0; j < 8; j++) {
+          const dropAngle = (j * 2 * PI) / 8;
+          const arm = new THREE.Mesh(pendantArmGeometry, pendantGold);
+          arm.position.set(0.5 * Math.cos(dropAngle), 5.2, 0.5 * Math.sin(dropAngle));
+          arm.quaternion.setFromUnitVectors(
+            new THREE.Vector3(0, 1, 0),
+            new THREE.Vector3(Math.cos(dropAngle), 0, Math.sin(dropAngle))
+          );
+          const drop = new THREE.Mesh(pendantDropGeometry, pendantGlass);
+          drop.position.set(0.82 * Math.cos(dropAngle), 4.78, 0.82 * Math.sin(dropAngle));
+          fixture.add(arm, drop);
+        }
+        ring.add(fixture);
+      }
 
       const frameMat = track(new THREE.MeshBasicMaterial({ color: 0xd3aa72 }));
       const cardGeom = track(new THREE.PlaneGeometry(PW, PH));
@@ -438,7 +526,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
         flashVeil(() => {
           drum.visible = false;
           ring.visible = true;
-          scene.fog = new THREE.Fog('#F7F0E4', 10, 46);
+          scene.fog = new THREE.Fog('#F8F7F3', 10, 46);
           layout();
           th = tg = defaultTheta();
           const w = walkPose(th);
@@ -513,7 +601,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
           flashVeil(() => {
             drum.visible = false;
             ring.visible = true;
-            scene.fog = new THREE.Fog('#F7F0E4', 10, 46);
+            scene.fog = new THREE.Fog('#F8F7F3', 10, 46);
             layout();
             const a = mesh.userData.a as number;
             th = tg = a;
@@ -668,11 +756,11 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
         renderer.render(scene, camera);
       };
 
-      // Wait briefly for web fonts so Canvas 2D textures render in Oswald / Newsreader / DM Mono
+      // Wait briefly for web fonts so Canvas 2D textures render in Montserrat / DM Mono
       let disposed = false;
       Promise.race([
         Promise.all(
-          ['600 60px Oswald', '500 30px "DM Mono"', 'italic 30px Newsreader'].map((f) =>
+          ['600 60px Montserrat', '500 30px "DM Mono"'].map((f) =>
             document.fonts.load(f)
           )
         ),
@@ -680,7 +768,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       ]).then(() => {
         if (disposed) return;
         // Re-render card textures once fonts are loaded
-        CATALOG.forEach((item, i) => {
+        heroItems.forEach((item, i) => {
           const sq = renderSquareCardCanvas(item, i, 512, 512);
           const pivot = drum.children[i] as THREE.Group | undefined;
           const mesh = pivot?.children[0] as THREE.Mesh | undefined;
@@ -726,7 +814,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
         <div ref={containerRef} className="fixed inset-0 z-0" />
         <div
           ref={veilRef}
-          className="pointer-events-none fixed inset-0 z-50 bg-[#F7F0E4] transition-opacity duration-500"
+          className="pointer-events-none fixed inset-0 z-50 bg-[#F8F7F3] transition-opacity duration-500"
           style={{ opacity: 1 }}
         />
       </>

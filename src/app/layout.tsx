@@ -1,20 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { DM_Mono, Newsreader, Oswald } from 'next/font/google';
+import { DM_Mono, Montserrat } from 'next/font/google';
 import { BUSINESS_INFO, SERVICE_ITEMS } from '@/data/catalog';
 import './globals.css';
 
-const oswald = Oswald({
+const montserrat = Montserrat({
   subsets: ['latin'],
-  weight: ['500', '600'],
-  variable: '--font-oswald',
-  display: 'swap',
-});
-
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-newsreader',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-montserrat',
   display: 'swap',
 });
 
@@ -28,7 +20,7 @@ const dmMono = DM_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#F7F0E4',
+  themeColor: '#F8F7F3',
 };
 
 export const metadata: Metadata = {
@@ -88,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${oswald.variable} ${newsreader.variable} ${dmMono.variable}`}
+      className={`${montserrat.variable} ${dmMono.variable}`}
     >
       <body>
         <script

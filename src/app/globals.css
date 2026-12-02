@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --rmt-cream: #F7F0E4;
-  --rmt-page: #FAF4E8;
-  --rmt-drawer: #F9E3DF;
-  --rmt-ink: #3A3550;
-  --rmt-ink-60: rgba(58, 53, 80, 0.65);
-  --rmt-ink-35: rgba(58, 53, 80, 0.35);
-  --rmt-ink-15: rgba(58, 53, 80, 0.15);
-  --rmt-sun: #FBE46D;
-  --rmt-card-frame: #F6EAD8;
-  --rmt-panel: #EFE5D2;
+  --rmt-cream: #F8F7F3;
+  --rmt-page: #FFFFFF;
+  --rmt-drawer: #F4F1E8;
+  --rmt-ink: #09234A;
+  --rmt-ink-60: rgba(9, 35, 74, 0.68);
+  --rmt-ink-35: rgba(9, 35, 74, 0.35);
+  --rmt-ink-15: rgba(9, 35, 74, 0.15);
+  --rmt-sun: #F3C64E;
+  --rmt-card-frame: #E8D5A1;
+  --rmt-panel: #F1EEE5;
   --rmt-unit: min(100vw / 1440, 100vh / 900);
 }
 
@@ -25,12 +25,12 @@ body {
   min-height: 100%;
   background: var(--rmt-cream);
   color: var(--rmt-ink);
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-montserrat), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .font-display {
-  font-family: var(--font-oswald), "Arial Narrow", sans-serif;
+  font-family: var(--font-montserrat), Arial, sans-serif;
 }
 
 .font-mono-tech {
@@ -38,7 +38,7 @@ body {
 }
 
 .font-editorial {
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-montserrat), Arial, sans-serif;
 }
 
 .rmt-tag-highlight {
@@ -47,16 +47,9 @@ body {
   padding: 0 8px 0 4px;
 }
 
-.rmt-rainbow-bar {
-  height: 5px;
-  background: linear-gradient(
-    90deg,
-    #F28B82 0%,
-    #FBC85D 25%,
-    #8FD3B6 50%,
-    #7FB2EC 75%,
-    #B79CE8 100%
-  );
+.rmt-brand-rule {
+  height: 4px;
+  background: #F3C64E;
 }
 
 @keyframes rmtRise {

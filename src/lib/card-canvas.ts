@@ -1,7 +1,6 @@
 import {
   CARD_PALETTES,
   CATALOG,
-  RAINBOW_STRIPES,
   type CatalogItem,
 } from '@/data/catalog';
 
@@ -83,7 +82,7 @@ function drawServiceIcon(
     ctx.lineTo(cx - 0.3 * a, cy + 0.35 * a);
     ctx.fill();
   } else {
-    ctx.font = `600 ${r * 1.1}px Oswald, sans-serif`;
+    ctx.font = `600 ${r * 1.1}px Montserrat, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText('+', cx, cy + r * 0.38);
     ctx.textAlign = 'left';
@@ -108,11 +107,12 @@ export function renderPortraitCardCanvas(
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = 4 * s;
+  ctx.strokeRect(4 * s, 4 * s, w - 8 * s, h - 8 * s);
 
-  RAINBOW_STRIPES.forEach((color, j) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(0, h - 46 * s + j * 9 * s, w, 9 * s);
-  });
+  ctx.fillStyle = '#F3C64E';
+  ctx.fillRect(36 * s, h - 46 * s, w - 72 * s, 5 * s);
 
   ctx.fillStyle = fg;
   ctx.font = `500 ${26 * s}px "DM Mono", monospace`;
@@ -129,7 +129,7 @@ export function renderPortraitCardCanvas(
   const words = item.title.toUpperCase().split(' ');
   let size = 78 * s;
   const setTitleFont = () => {
-    ctx.font = `600 ${size}px Oswald, sans-serif`;
+    ctx.font = `600 ${size}px Montserrat, sans-serif`;
   };
   setTitleFont();
   while (Math.max(...words.map((word) => ctx.measureText(word).width)) > w - 72 * s) {
@@ -146,7 +146,7 @@ export function renderPortraitCardCanvas(
     body = body.slice(0, 107).trim() + '…';
   }
 
-  ctx.font = `400 ${21 * s}px Newsreader, serif`;
+  ctx.font = `400 ${21 * s}px Montserrat, sans-serif`;
   let line = '';
   let lineCount = 0;
   for (const word of body.split(' ')) {
@@ -200,14 +200,12 @@ export function renderSquareCardCanvas(
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = 4 * s;
+  ctx.strokeRect(4 * s, 4 * s, w - 8 * s, h - 8 * s);
 
-  ctx.lineWidth = w * 0.06;
-  RAINBOW_STRIPES.forEach((color, j) => {
-    ctx.beginPath();
-    ctx.arc(w / 2, h * 1.02, w * (0.46 - j * 0.07), PI, 0);
-    ctx.strokeStyle = color;
-    ctx.stroke();
-  });
+  ctx.fillStyle = '#F3C64E';
+  ctx.fillRect(36 * s, 91 * s, w - 72 * s, 5 * s);
 
   ctx.fillStyle = fg;
   ctx.font = `500 ${28 * s}px "DM Mono", monospace`;
@@ -219,17 +217,34 @@ export function renderSquareCardCanvas(
   ctx.textAlign = 'left';
 
   const words = item.title.toUpperCase().split(' ');
-  let size = 100 * s;
-  const setTitleFont = () => {
-    ctx.font = `600 ${size}px Oswald, sans-serif`;
+  let size = 72 * s;
+  let titleLines: string[] = [];
+  const wrapTitle = () => {
+    ctx.font = `600 ${size}px Montserrat, sans-serif`;
+    titleLines = [];
+    let line = '';
+    for (const word of words) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (ctx.measureText(candidate).width > w - 72 * s && line) {
+        titleLines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line) titleLines.push(line);
   };
-  setTitleFont();
-  while (Math.max(...words.map((word) => ctx.measureText(word).width)) > w - 72 * s) {
-    size -= 3;
-    setTitleFont();
+  wrapTitle();
+  while (
+    (titleLines.length > 4 || Math.max(...words.map((word) => ctx.measureText(word).width)) > w - 72 * s) &&
+    size > 48 * s
+  ) {
+    size -= 2 * s;
+    wrapTitle();
   }
-  words.forEach((word, j) => {
-    ctx.fillText(word, 36 * s, 120 * s + size * 0.95 * (j + 1));
+  const lineHeight = size * 1.12;
+  titleLines.forEach((line, j) => {
+    ctx.fillText(line, 36 * s, 166 * s + lineHeight * (j + 1));
   });
 
   return canvas;
@@ -242,11 +257,11 @@ export function renderPlaqueCanvas(item: CatalogItem): HTMLCanvasElement {
   const ctx = canvas.getContext('2d');
   if (!ctx) return canvas;
 
-  ctx.fillStyle = '#3A3550';
-  ctx.font = '500 50px Newsreader, serif';
+  ctx.fillStyle = '#09234A';
+  ctx.font = '600 46px Montserrat, sans-serif';
   ctx.fillText(item.title, 30, 82);
 
-  ctx.font = 'italic 400 40px Newsreader, serif';
+  ctx.font = '400 34px Montserrat, sans-serif';
   ctx.fillText(item.category === 'service' ? 'Service' : 'Company', 30, 142);
 
   ctx.globalAlpha = 0.7;

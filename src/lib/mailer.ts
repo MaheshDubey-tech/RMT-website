@@ -48,7 +48,7 @@ function buildAdminEmailHtml(inquiry: CustomerInquiry): string {
       ? inquiry.services
           .map(
             (s) =>
-              `<span style="display:inline-block;background:#FBE46D;color:#3A3550;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;">${e(s)}</span>`
+              `<span style="display:inline-block;background:#F3C64E;color:#09234A;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;">${e(s)}</span>`
           )
           .join('')
       : '<span style="color:#666;">General Inquiry</span>';
@@ -61,21 +61,21 @@ function buildAdminEmailHtml(inquiry: CustomerInquiry): string {
   const cleanPhone = inquiry.phone.replace(/[^+\d]/g, '');
 
   return `
-  <div style="background:#F7F0E4;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#3A3550;">
-    <div style="max-width:640px;margin:0 auto;background:#FAF4E8;border:1px solid rgba(58,53,80,0.18);border-radius:12px;overflow:hidden;">
-      <div style="height:8px;background:linear-gradient(90deg,#F28B82 0%,#FBC85D 25%,#8FD3B6 50%,#7FB2EC 75%,#B79CE8 100%);"></div>
+  <div style="background:#F8F7F3;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#09234A;">
+    <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(58,53,80,0.18);border-radius:12px;overflow:hidden;">
+      <div style="height:6px;background:#F3C64E;"></div>
       <div style="padding:28px;">
         <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6E6885;">
           New Customer Inquiry · ${e(inquiry.id)}
         </p>
-        <h1 style="margin:0 0 18px;font-size:26px;line-height:1.15;color:#3A3550;">
+        <h1 style="margin:0 0 18px;font-size:26px;line-height:1.15;color:#09234A;">
           ${e(inquiry.name)}${inquiry.company ? ` — ${e(inquiry.company)}` : ''}
         </h1>
 
         <div style="background:#FFFFFF;border:1px solid rgba(58,53,80,0.14);border-radius:8px;padding:18px;margin-bottom:18px;">
           <table style="width:100%;border-collapse:collapse;font-size:14px;">
-            <tr><td style="padding:6px 0;color:#6E6885;width:140px;">Email</td><td style="padding:6px 0;"><strong><a href="mailto:${e(inquiry.email)}" style="color:#3A3550;">${e(inquiry.email)}</a></strong></td></tr>
-            <tr><td style="padding:6px 0;color:#6E6885;">Phone</td><td style="padding:6px 0;"><strong>${cleanPhone ? `<a href="tel:${e(cleanPhone)}" style="color:#3A3550;">${e(inquiry.phone)}</a>` : 'Not provided'}</strong></td></tr>
+            <tr><td style="padding:6px 0;color:#6E6885;width:140px;">Email</td><td style="padding:6px 0;"><strong><a href="mailto:${e(inquiry.email)}" style="color:#09234A;">${e(inquiry.email)}</a></strong></td></tr>
+            <tr><td style="padding:6px 0;color:#6E6885;">Phone</td><td style="padding:6px 0;"><strong>${cleanPhone ? `<a href="tel:${e(cleanPhone)}" style="color:#09234A;">${e(inquiry.phone)}</a>` : 'Not provided'}</strong></td></tr>
             <tr><td style="padding:6px 0;color:#6E6885;">Company</td><td style="padding:6px 0;">${e(inquiry.company || 'Not provided')}</td></tr>
             <tr><td style="padding:6px 0;color:#6E6885;">Budget</td><td style="padding:6px 0;"><strong>${e(inquiry.budget)}</strong></td></tr>
             <tr><td style="padding:6px 0;color:#6E6885;">Timeline</td><td style="padding:6px 0;">${e(inquiry.timeline)}</td></tr>
@@ -88,8 +88,8 @@ function buildAdminEmailHtml(inquiry: CustomerInquiry): string {
           <p style="margin:0;white-space:pre-wrap;line-height:1.55;font-size:14px;">${e(inquiry.description || 'No description provided.')}</p>
         </div>
 
-        <div style="background:#EFE5D2;border-radius:8px;padding:16px;font-size:12.5px;line-height:1.6;">
-          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#3A3550;font-weight:700;margin-bottom:8px;">
+        <div style="background:#F1EEE5;border-radius:8px;padding:16px;font-size:12.5px;line-height:1.6;">
+          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#09234A;font-weight:700;margin-bottom:8px;">
             Real-Time Customer Details
           </div>
           <div><strong>Location:</strong> ${e(location)}</div>
@@ -104,8 +104,8 @@ function buildAdminEmailHtml(inquiry: CustomerInquiry): string {
         ${
           cleanPhone
             ? `<div style="margin-top:20px;">
-                <a href="https://wa.me/${e(cleanPhone.replace(/^\+/, ''))}" style="display:inline-block;background:#3A3550;color:#F7F0E4;text-decoration:none;padding:10px 18px;border-radius:99px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin-right:8px;">Reply on WhatsApp</a>
-                <a href="mailto:${e(inquiry.email)}?subject=${encodeURIComponent('Re: Your inquiry with Rainbow Media Tech')}" style="display:inline-block;border:1px solid #3A3550;color:#3A3550;text-decoration:none;padding:10px 18px;border-radius:99px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;">Reply by Email</a>
+                <a href="https://wa.me/${e(cleanPhone.replace(/^\+/, ''))}" style="display:inline-block;background:#09234A;color:#F8F7F3;text-decoration:none;padding:10px 18px;border-radius:99px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin-right:8px;">Reply on WhatsApp</a>
+                <a href="mailto:${e(inquiry.email)}?subject=${encodeURIComponent('Re: Your inquiry with Rainbow Media Tech')}" style="display:inline-block;border:1px solid #09234A;color:#09234A;text-decoration:none;padding:10px 18px;border-radius:99px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;">Reply by Email</a>
               </div>`
             : ''
         }
@@ -144,9 +144,9 @@ function buildAdminEmailText(inquiry: CustomerInquiry): string {
 function buildCustomerAckHtml(inquiry: CustomerInquiry): string {
   const e = escapeHtml;
   return `
-  <div style="background:#F7F0E4;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#3A3550;">
-    <div style="max-width:580px;margin:0 auto;background:#FAF4E8;border:1px solid rgba(58,53,80,0.18);border-radius:12px;overflow:hidden;">
-      <div style="height:8px;background:linear-gradient(90deg,#F28B82 0%,#FBC85D 25%,#8FD3B6 50%,#7FB2EC 75%,#B79CE8 100%);"></div>
+  <div style="background:#F8F7F3;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#09234A;">
+    <div style="max-width:580px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(58,53,80,0.18);border-radius:12px;overflow:hidden;">
+      <div style="height:6px;background:#F3C64E;"></div>
       <div style="padding:28px;">
         <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6E6885;">
           Rainbow Media Tech — Your Growth Partner
@@ -162,8 +162,8 @@ function buildCustomerAckHtml(inquiry: CustomerInquiry): string {
         </div>
         <p style="font-size:14px;line-height:1.6;">
           Need an immediate conversation? Call or WhatsApp us at
-          <a href="${BUSINESS_INFO.phoneHref}" style="color:#3A3550;font-weight:600;">${BUSINESS_INFO.phoneDisplay}</a>
-          or reply to <a href="mailto:${BUSINESS_INFO.email}" style="color:#3A3550;font-weight:600;">${BUSINESS_INFO.email}</a>.
+          <a href="${BUSINESS_INFO.phoneHref}" style="color:#09234A;font-weight:600;">${BUSINESS_INFO.phoneDisplay}</a>
+          or reply to <a href="mailto:${BUSINESS_INFO.email}" style="color:#09234A;font-weight:600;">${BUSINESS_INFO.email}</a>.
         </p>
         <p style="margin-top:24px;font-size:12px;color:#6E6885;">
           You Dream. We Create. Together, We Grow.

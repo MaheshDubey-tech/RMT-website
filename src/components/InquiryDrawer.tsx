@@ -158,38 +158,38 @@ export function InquiryDrawer({
         <div
           aria-hidden="true"
           onClick={onClose}
-          className="fixed inset-0 z-30 bg-[#3A3550]/25 backdrop-blur-[2px] transition-opacity"
+          className="fixed inset-0 z-30 bg-[#09234A]/25 backdrop-blur-[2px] transition-opacity"
         />
       )}
 
       <aside
         aria-label="Project Inquiry Drawer"
-        className={`fixed bottom-0 right-0 top-0 z-40 w-[min(94vw,460px)] overflow-y-auto bg-[#F9E3DF] text-[#3A3550] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.1,0.85,0.2,1)] ${
+        className={`fixed bottom-0 right-0 top-0 z-40 w-[min(94vw,460px)] overflow-y-auto bg-[#F9E3DF] text-[#09234A] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.1,0.85,0.2,1)] ${
           open ? 'translate-x-0' : 'translate-x-[102%]'
         }`}
       >
-        <div className="rmt-rainbow-bar sticky top-0 z-10" />
+        <div className="rmt-brand-rule sticky top-0 z-10" />
         <div className="p-6 md:p-7">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close inquiry drawer"
-            className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3A3550]/25 transition hover:bg-[#3A3550] hover:text-[#F7F0E4]"
+            className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#09234A]/25 transition hover:bg-[#09234A] hover:text-[#F8F7F3]"
           >
             <X className="h-4 w-4" />
           </button>
 
-          <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#3A3550]/70">
+          <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#09234A]/70">
             Start A Conversation
           </p>
           <h3 className="font-display mt-1 pr-8 text-3xl font-semibold uppercase leading-[1.02]">
             Your Next Big Idea Starts Here.
           </h3>
-          <p className="mt-2.5 text-[14px] leading-relaxed text-[#3A3550]/75">
+          <p className="mt-2.5 text-[14px] leading-relaxed text-[#09234A]/75">
             Looking to grow your business, build a digital product or automate workflows? Tell us what you need.
           </p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-y border-[#3A3550]/15 py-2.5">
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-y border-[#09234A]/15 py-2.5">
             <a
               href={`mailto:${BUSINESS_INFO.email}`}
               className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] hover:underline"
@@ -197,7 +197,7 @@ export function InquiryDrawer({
               <Mail className="h-3.5 w-3.5" />
               {BUSINESS_INFO.email}
             </a>
-            <span className="text-[#3A3550]/40">·</span>
+            <span className="text-[#09234A]/40">·</span>
             <a
               href={BUSINESS_INFO.phoneHref}
               className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] hover:underline"
@@ -208,7 +208,7 @@ export function InquiryDrawer({
           </div>
 
           {success ? (
-            <div className="mt-6 rounded-xl border border-[#3A3550]/20 bg-white/75 p-5">
+            <div className="mt-6 rounded-xl border border-[#09234A]/20 bg-white/75 p-5">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-700" />
                 <div>
@@ -218,11 +218,11 @@ export function InquiryDrawer({
                   <h4 className="font-display mt-1 text-2xl uppercase">
                     Inquiry Logged Successfully
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#3A3550]/80">
+                  <p className="mt-2 text-sm leading-relaxed text-[#09234A]/80">
                     {success.message}
                   </p>
                   {!success.emailSent && (
-                    <p className="mt-2 rounded bg-[#FBE46D]/60 px-2.5 py-1.5 text-xs text-[#3A3550]">
+                    <p className="mt-2 rounded bg-[#F3C64E]/60 px-2.5 py-1.5 text-xs text-[#09234A]">
                       Saved to Live Desk. Tap WhatsApp below for an instant reply from Mahesh &amp; team.
                     </p>
                   )}
@@ -234,7 +234,7 @@ export function InquiryDrawer({
                   href={whatsappPrefillUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono-tech inline-flex items-center justify-center gap-2 rounded-full bg-[#3A3550] px-5 py-3 text-xs uppercase tracking-[0.12em] text-[#F7F0E4] transition hover:bg-[#2a2640]"
+                  className="font-mono-tech inline-flex items-center justify-center gap-2 rounded-full bg-[#09234A] px-5 py-3 text-xs uppercase tracking-[0.12em] text-[#F8F7F3] transition hover:bg-[#2a2640]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Send Summary on WhatsApp
@@ -242,7 +242,7 @@ export function InquiryDrawer({
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="font-mono-tech rounded-full border border-[#3A3550]/35 px-5 py-2.5 text-xs uppercase tracking-[0.12em] hover:bg-[#3A3550]/10"
+                  className="font-mono-tech rounded-full border border-[#09234A]/35 px-5 py-2.5 text-xs uppercase tracking-[0.12em] hover:bg-[#09234A]/10"
                 >
                   Send Another Inquiry
                 </button>
@@ -277,7 +277,7 @@ export function InquiryDrawer({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full rounded-md border border-[#3A3550]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#3A3550]"
+                    className="w-full rounded-md border border-[#09234A]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#09234A]"
                   />
                 </label>
 
@@ -291,7 +291,7 @@ export function InquiryDrawer({
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Optional"
-                    className="w-full rounded-md border border-[#3A3550]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#3A3550]"
+                    className="w-full rounded-md border border-[#09234A]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#09234A]"
                   />
                 </label>
               </div>
@@ -308,7 +308,7 @@ export function InquiryDrawer({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-md border border-[#3A3550]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#3A3550]"
+                    className="w-full rounded-md border border-[#09234A]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#09234A]"
                   />
                 </label>
 
@@ -322,7 +322,7 @@ export function InquiryDrawer({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full rounded-md border border-[#3A3550]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#3A3550]"
+                    className="w-full rounded-md border border-[#09234A]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#09234A]"
                   />
                 </label>
               </div>
@@ -341,8 +341,8 @@ export function InquiryDrawer({
                         onClick={() => toggleService(svc.title)}
                         className={`font-mono-tech rounded-full px-3 py-1 text-[10.5px] uppercase tracking-[0.06em] transition ${
                           active
-                            ? 'bg-[#3A3550] text-[#FBE46D]'
-                            : 'border border-[#3A3550]/30 bg-white/60 text-[#3A3550] hover:bg-white'
+                            ? 'bg-[#09234A] text-[#F3C64E]'
+                            : 'border border-[#09234A]/30 bg-white/60 text-[#09234A] hover:bg-white'
                         }`}
                       >
                         {active ? '✓ ' : '+ '}
@@ -361,7 +361,7 @@ export function InquiryDrawer({
                   <select
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
-                    className="w-full rounded-md border border-[#3A3550]/30 bg-white/75 px-3 py-2 text-sm outline-none focus:border-[#3A3550]"
+                    className="w-full rounded-md border border-[#09234A]/30 bg-white/75 px-3 py-2 text-sm outline-none focus:border-[#09234A]"
                   >
                     {BUDGET_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -378,7 +378,7 @@ export function InquiryDrawer({
                   <select
                     value={timeline}
                     onChange={(e) => setTimeline(e.target.value)}
-                    className="w-full rounded-md border border-[#3A3550]/30 bg-white/75 px-3 py-2 text-sm outline-none focus:border-[#3A3550]"
+                    className="w-full rounded-md border border-[#09234A]/30 bg-white/75 px-3 py-2 text-sm outline-none focus:border-[#09234A]"
                   >
                     {TIMELINE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -399,7 +399,7 @@ export function InquiryDrawer({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Share your goals, website/app idea, or marketing targets..."
-                  className="w-full rounded-md border border-[#3A3550]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#3A3550]"
+                  className="w-full rounded-md border border-[#09234A]/30 bg-white/70 px-3 py-2 text-sm outline-none focus:border-[#09234A]"
                 />
               </label>
 
@@ -415,7 +415,7 @@ export function InquiryDrawer({
               <button
                 type="submit"
                 disabled={submitting}
-                className="font-display mt-1 inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#3A3550] px-6 text-base font-medium uppercase tracking-[0.16em] text-[#F7F0E4] transition hover:bg-[#2a2640] disabled:opacity-60"
+                className="font-display mt-1 inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#09234A] px-6 text-base font-medium uppercase tracking-[0.16em] text-[#F8F7F3] transition hover:bg-[#2a2640] disabled:opacity-60"
               >
                 {submitting ? (
                   <>

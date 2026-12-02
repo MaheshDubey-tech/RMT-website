@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,7 +8,6 @@ import {
   Mail,
   MessageCircle,
   Phone,
-  Radio,
 } from 'lucide-react';
 import { BUSINESS_INFO, CATALOG, SERVICE_ITEMS } from '@/data/catalog';
 import { generateAllThumbnails } from '@/lib/card-canvas';
@@ -199,7 +197,7 @@ export function RainbowExperience() {
   const focusedItem = focusedIndex !== null ? CATALOG[focusedIndex] : null;
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#F7F0E4] text-[#3A3550]">
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#F8F7F3] text-[#09234A]">
       {!webglFailed ? (
         <ThreeGalleryScene
           ref={sceneRef}
@@ -214,13 +212,13 @@ export function RainbowExperience() {
           }}
         />
       ) : (
-        <div className="fixed inset-0 bg-[#F7F0E4]" />
+        <div className="fixed inset-0 bg-[#F8F7F3]" />
       )}
 
       {/* Top Navigation */}
       <header
-        className={`fixed left-0 right-0 top-0 z-30 flex h-14 items-center px-4 transition-colors duration-300 md:h-[58px] md:px-7 ${
-          navSolid ? 'bg-[#FAF4E8]/95 shadow-[0_1px_0_rgba(58,53,80,0.15)] backdrop-blur-sm' : ''
+        className={`fixed left-0 right-0 top-0 z-30 flex h-14 items-center border-b border-[#F3C64E]/70 bg-[#09234A] px-4 text-[#F8F7F3] shadow-sm transition-colors duration-300 md:h-[58px] md:px-7 ${
+          navSolid ? 'bg-[#09234A]/95 shadow-[0_1px_0_rgba(243,198,78,0.4)] backdrop-blur-sm' : ''
         }`}
       >
         <button
@@ -263,13 +261,6 @@ export function RainbowExperience() {
           >
             Contact
           </button>
-          <Link
-            href="/admin"
-            className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] opacity-70 transition hover:opacity-100"
-          >
-            <Radio className="h-3 w-3 text-emerald-700" />
-            Live Desk
-          </Link>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
@@ -280,7 +271,7 @@ export function RainbowExperience() {
               setListOpen((v) => !v);
             }}
             aria-label="Open directory list"
-            className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#3A3550]/30 px-3 py-1.5 text-[10.5px] uppercase tracking-[0.08em] md:hidden"
+            className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#F3C64E]/70 px-3 py-1.5 text-[10.5px] uppercase tracking-[0.08em] md:hidden"
           >
             <LayoutGrid className="h-3.5 w-3.5" />
             Services
@@ -289,7 +280,7 @@ export function RainbowExperience() {
           <button
             type="button"
             onClick={() => openInquiry()}
-            className="font-mono-tech rounded-full border border-[#3A3550]/40 bg-[#FAF4E8]/70 px-3.5 py-1.5 text-[10.5px] uppercase tracking-[0.1em] backdrop-blur-sm transition hover:bg-[#3A3550] hover:text-[#F7F0E4] md:px-4"
+            className="font-mono-tech rounded-full border border-[#F3C64E] bg-[#F3C64E] px-3.5 py-1.5 text-[10.5px] uppercase tracking-[0.1em] text-[#09234A] transition hover:bg-[#E8B932] md:px-4"
           >
             Let&apos;s Work Together
           </button>
@@ -312,21 +303,21 @@ export function RainbowExperience() {
                 className="font-display rmt-rise my-3 text-[clamp(40px,5.8vw,84px)] font-semibold uppercase leading-[0.95] tracking-[0.005em]"
                 style={{ animationDelay: '0.25s' }}
               >
-                Transforming Ideas Into Digital Success.
+                Your Complete Marketing Partner.
               </h1>
 
               <p
                 className="font-editorial rmt-rise mb-4 inline-block text-[clamp(19px,1.9vw,27px)] italic rmt-tag-highlight"
                 style={{ animationDelay: '0.35s' }}
               >
-                {BUSINESS_INFO.tagline}
+                From Branding to Lead Generation
               </p>
 
               <p
-                className="rmt-rise mb-6 max-w-[560px] text-[15px] leading-[1.6] text-[#3A3550]/75 md:text-[17px]"
+                className="rmt-rise mb-6 max-w-[560px] text-[15px] leading-[1.6] text-[#09234A]/75 md:text-[17px]"
                 style={{ animationDelay: '0.45s' }}
               >
-                At Rainbow Media Tech, we combine creativity, technology and intelligent strategies to help businesses grow, innovate and succeed in the digital world. From powerful digital experiences to impactful marketing campaigns, we turn your vision into reality.
+                We help ambitious businesses build stronger brands, reach more customers and generate a consistent pipeline of quality leads. Strategy, technology and marketing work together to create measurable growth.
               </p>
 
               <div
@@ -336,7 +327,7 @@ export function RainbowExperience() {
                 <button
                   type="button"
                   onClick={goGallery}
-                  className="font-display inline-flex h-14 items-center gap-2 rounded-full bg-[#3A3550] px-7 text-[16px] font-medium uppercase tracking-[0.15em] text-[#F7F0E4] transition hover:translate-x-1 hover:bg-[#2a2640] md:px-9 md:text-[18px]"
+                  className="font-display inline-flex h-14 items-center gap-2 rounded-full bg-[#09234A] px-7 text-[16px] font-medium uppercase tracking-[0.15em] text-[#F8F7F3] transition hover:translate-x-1 hover:bg-[#2a2640] md:px-9 md:text-[18px]"
                 >
                   Start — Explore Our Services
                   <ArrowRight className="h-4 w-4" />
@@ -345,7 +336,7 @@ export function RainbowExperience() {
                 <button
                   type="button"
                   onClick={() => openInquiry()}
-                  className="font-mono-tech border-b border-[#3A3550] pb-0.5 text-[11.5px] uppercase tracking-[0.12em] transition hover:opacity-70"
+                  className="font-mono-tech border-b border-[#09234A] pb-0.5 text-[11.5px] uppercase tracking-[0.12em] transition hover:opacity-70"
                 >
                   Let&apos;s Work Together
                 </button>
@@ -355,7 +346,7 @@ export function RainbowExperience() {
 
           {/* Hero Bottom Trust & Contact Bar */}
           <div className="fixed bottom-4 left-5 right-8 z-10 flex flex-wrap items-center justify-between gap-3 md:bottom-6 md:left-11">
-            <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#3A3550]/70">
+            <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#09234A]/70">
               {BUSINESS_INFO.motto}
             </div>
             <div className="font-mono-tech flex flex-wrap items-center gap-4 text-[10.5px] uppercase tracking-[0.1em]">
@@ -377,7 +368,7 @@ export function RainbowExperience() {
                 href={BUSINESS_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#3A3550]/10 px-2.5 py-1 hover:bg-[#3A3550] hover:text-[#F7F0E4]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#09234A]/10 px-2.5 py-1 hover:bg-[#09234A] hover:text-[#F8F7F3]"
               >
                 <MessageCircle className="h-3 w-3" />
                 WhatsApp
@@ -388,11 +379,11 @@ export function RainbowExperience() {
           {/* Drum scroll progress bar */}
           <div
             aria-hidden="true"
-            className="fixed right-3.5 top-1/2 z-10 h-[36vh] w-[3px] -translate-y-1/2 rounded bg-[#3A3550]/15"
+            className="fixed right-3.5 top-1/2 z-10 h-[36vh] w-[3px] -translate-y-1/2 rounded bg-[#09234A]/15"
           >
             <div
               ref={progressBarRef}
-              className="absolute left-0 h-[22%] w-full rounded bg-[#3A3550]"
+              className="absolute left-0 h-[22%] w-full rounded bg-[#09234A]"
             />
           </div>
         </>
@@ -403,7 +394,7 @@ export function RainbowExperience() {
         <div className="pointer-events-none fixed inset-0 z-10">
           {/* Quick Service Jump Strip */}
           <div className="pointer-events-auto fixed left-4 right-4 top-16 flex items-center gap-1.5 overflow-x-auto pb-1 md:left-7 md:right-7">
-            {SERVICE_ITEMS.map((svc, idx) => {
+            {SERVICE_ITEMS.slice(0, 3).map((svc, idx) => {
               const isActive = focusedIndex === idx;
               return (
                 <button
@@ -412,8 +403,8 @@ export function RainbowExperience() {
                   onClick={() => sceneRef.current?.jumpToCard(idx)}
                   className={`font-mono-tech shrink-0 rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.08em] backdrop-blur-sm transition ${
                     isActive
-                      ? 'bg-[#3A3550] text-[#FBE46D]'
-                      : 'border border-[#3A3550]/25 bg-[#FAF4E8]/80 text-[#3A3550] hover:bg-[#3A3550] hover:text-[#F7F0E4]'
+                      ? 'bg-[#09234A] text-[#F3C64E]'
+                      : 'border border-[#09234A]/25 bg-[#FFFFFF]/80 text-[#09234A] hover:bg-[#09234A] hover:text-[#F8F7F3]'
                   }`}
                 >
                   {svc.num} {svc.title}
@@ -423,9 +414,9 @@ export function RainbowExperience() {
             <button
               type="button"
               onClick={() => setListOpen(true)}
-              className="font-mono-tech shrink-0 rounded-full border border-[#3A3550]/35 bg-[#FBE46D]/90 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-[#3A3550]"
+              className="font-mono-tech shrink-0 rounded-full border border-[#09234A]/35 bg-[#F3C64E]/90 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-[#09234A]"
             >
-              All 13 Cards →
+              Browse all {SERVICE_ITEMS.length} services →
             </button>
           </div>
 
@@ -435,7 +426,7 @@ export function RainbowExperience() {
               type="button"
               aria-label="Previous card"
               onClick={() => sceneRef.current?.step(-1)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#3A3550] bg-[#FAF4E8]/75 backdrop-blur-sm transition hover:bg-[#3A3550] hover:text-[#F7F0E4] md:h-12 md:w-12"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#09234A] bg-[#FFFFFF]/75 backdrop-blur-sm transition hover:bg-[#09234A] hover:text-[#F8F7F3] md:h-12 md:w-12"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
@@ -443,34 +434,34 @@ export function RainbowExperience() {
               type="button"
               aria-label="Next card"
               onClick={() => sceneRef.current?.step(1)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#3A3550] bg-[#FAF4E8]/75 backdrop-blur-sm transition hover:bg-[#3A3550] hover:text-[#F7F0E4] md:h-12 md:w-12"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#09234A] bg-[#FFFFFF]/75 backdrop-blur-sm transition hover:bg-[#09234A] hover:text-[#F8F7F3] md:h-12 md:w-12"
             >
               <ArrowRight className="h-5 w-5" />
             </button>
           </div>
 
           {/* Hints */}
-          <div className="font-mono-tech fixed left-4 top-28 text-[10px] uppercase leading-[1.6] tracking-[0.12em] text-[#3A3550]/75 md:bottom-48 md:left-7 md:top-auto">
+          <div className="font-mono-tech fixed left-4 top-28 max-w-[260px] rounded-xl border border-[#B89543]/25 bg-[#F8F7F3]/90 px-3 py-2 text-[10px] uppercase leading-[1.6] tracking-[0.1em] text-[#09234A]/75 shadow-sm backdrop-blur md:bottom-48 md:left-7 md:top-auto">
             <div>
               {sceneMode === 'focus'
                 ? 'Click the card to open details'
-                : 'Scroll or drag to walk round'}
+                : 'Scroll or drag to explore · use arrows'}
             </div>
             <div>
               {sceneMode === 'focus'
                 ? 'Esc or click away to step back'
-                : 'Click a card to look closer'}
+                : 'Choose a frame to view its details'}
             </div>
           </div>
 
           {/* Bottom-right Dynamic Caption */}
-          <div className="fixed bottom-20 right-4 text-right md:bottom-7 md:right-7">
+          <div className="fixed bottom-20 right-4 max-w-[min(31rem,calc(100vw-2rem))] rounded-2xl border border-[#B89543]/35 bg-[#F8F7F3]/92 p-4 text-right shadow-lg backdrop-blur-md md:bottom-7 md:right-7 md:p-5">
             <div className="font-mono-tech mb-1 text-[10.5px] uppercase tracking-[0.12em]">
               {focusedItem
                 ? `${focusedItem.num} · ${focusedItem.tagline}`
                 : BUSINESS_INFO.motto}
             </div>
-            <h2 className="font-display m-0 origin-bottom-right text-[clamp(38px,11vw,120px)] font-semibold uppercase leading-[0.84] tracking-[0.005em] md:scale-x-[0.88]">
+            <h2 className="font-display m-0 text-[clamp(32px,5vw,64px)] font-semibold uppercase leading-[0.95] tracking-[0.005em]">
               {focusedItem ? focusedItem.title : 'Our Services'}
             </h2>
             <div className="pointer-events-auto mt-3 flex justify-end gap-4">
@@ -478,7 +469,7 @@ export function RainbowExperience() {
                 <button
                   type="button"
                   onClick={() => handleOpenCard(focusedIndex)}
-                  className="font-mono-tech rounded-full bg-[#3A3550] px-4 py-1.5 text-[11px] uppercase tracking-[0.1em] text-[#F7F0E4] transition hover:bg-[#2a2640]"
+                  className="font-mono-tech rounded-full bg-[#09234A] px-4 py-1.5 text-[11px] uppercase tracking-[0.1em] text-[#F8F7F3] transition hover:bg-[#2a2640]"
                 >
                   Open Details →
                 </button>
@@ -490,7 +481,7 @@ export function RainbowExperience() {
                     focusedItem?.category === 'service' ? focusedItem.title : undefined
                   )
                 }
-                className="font-mono-tech border-b border-[#3A3550] pb-0.5 text-[11px] uppercase tracking-[0.12em]"
+                className="font-mono-tech border-b border-[#09234A] pb-0.5 text-[11px] uppercase tracking-[0.12em]"
               >
                 Let&apos;s Grow Together →
               </button>

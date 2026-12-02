@@ -34,7 +34,7 @@ interface HealthInfo {
 }
 
 const STATUS_BADGE: Record<InquiryStatus, string> = {
-  new: 'bg-[#FBE46D] text-[#3A3550]',
+  new: 'bg-[#F3C64E] text-[#09234A]',
   contacted: 'bg-sky-100 text-sky-900',
   qualified: 'bg-emerald-100 text-emerald-900',
   proposal: 'bg-purple-100 text-purple-900',
@@ -287,7 +287,7 @@ export function AdminDashboard() {
 
   if (!authChecked) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F0E4] text-[#3A3550]">
+      <div className="flex min-h-screen items-center justify-center bg-[#F8F7F3] text-[#09234A]">
         <div className="font-mono-tech text-xs uppercase tracking-[0.14em]">
           Loading Live Customer Desk...
         </div>
@@ -297,13 +297,13 @@ export function AdminDashboard() {
 
   if (!authenticated) {
     return (
-      <div className="min-h-screen bg-[#F7F0E4] px-4 py-12 text-[#3A3550]">
-        <div className="mx-auto max-w-md rounded-2xl border border-[#3A3550]/20 bg-[#FAF4E8] shadow-xl overflow-hidden">
-          <div className="rmt-rainbow-bar" />
+      <div className="min-h-screen bg-[#F8F7F3] px-4 py-12 text-[#09234A]">
+        <div className="mx-auto max-w-md rounded-2xl border border-[#09234A]/20 bg-[#FFFFFF] shadow-xl overflow-hidden">
+          <div className="rmt-brand-rule" />
           <div className="p-8">
             <Link
               href="/"
-              className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.1em] text-[#3A3550]/70 hover:text-[#3A3550]"
+              className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.1em] text-[#09234A]/70 hover:text-[#09234A]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to 3D Website
@@ -315,7 +315,7 @@ export function AdminDashboard() {
                 RMT Live Customer Desk
               </h1>
             </div>
-            <p className="mt-2 text-sm text-[#3A3550]/75">
+            <p className="mt-2 text-sm text-[#09234A]/75">
               Protected real-time lead notifications, active customer sessions, and email diagnostics for{' '}
               <strong>{BUSINESS_INFO.name}</strong>.
             </p>
@@ -340,7 +340,7 @@ export function AdminDashboard() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter admin password"
-                    className="w-full rounded-lg border border-[#3A3550]/30 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#3A3550]"
+                    className="w-full rounded-lg border border-[#09234A]/30 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#09234A]"
                   />
                 </label>
 
@@ -353,7 +353,7 @@ export function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={loggingIn}
-                  className="font-display h-12 w-full rounded-full bg-[#3A3550] text-base font-medium uppercase tracking-[0.16em] text-[#F7F0E4] transition hover:bg-[#2a2640] disabled:opacity-60"
+                  className="font-display h-12 w-full rounded-full bg-[#09234A] text-base font-medium uppercase tracking-[0.16em] text-[#F8F7F3] transition hover:bg-[#2a2640] disabled:opacity-60"
                 >
                   {loggingIn ? 'Verifying...' : 'Unlock Live Desk →'}
                 </button>
@@ -366,15 +366,15 @@ export function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F0E4] text-[#3A3550]">
-      <div className="rmt-rainbow-bar" />
+    <div className="min-h-screen bg-[#F8F7F3] text-[#09234A]">
+      <div className="rmt-brand-rule" />
 
-      <header className="border-b border-[#3A3550]/15 bg-[#FAF4E8] px-4 py-4 md:px-8">
+      <header className="border-b border-[#09234A]/15 bg-[#FFFFFF] px-4 py-4 md:px-8">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#3A3550]/30 px-3 py-1.5 text-[11px] uppercase tracking-[0.1em] hover:bg-[#3A3550] hover:text-[#F7F0E4]"
+              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#09234A]/30 px-3 py-1.5 text-[11px] uppercase tracking-[0.1em] hover:bg-[#09234A] hover:text-[#F8F7F3]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               3D Site
@@ -383,7 +383,7 @@ export function AdminDashboard() {
               <h1 className="font-display text-2xl font-semibold uppercase md:text-3xl">
                 Rainbow Media Tech — Live Customer Desk
               </h1>
-              <div className="font-mono-tech flex flex-wrap items-center gap-3 text-[11px] text-[#3A3550]/70">
+              <div className="font-mono-tech flex flex-wrap items-center gap-3 text-[11px] text-[#09234A]/70">
                 <span className="inline-flex items-center gap-1.5">
                   <span
                     className={`h-2 w-2 rounded-full ${
@@ -402,7 +402,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={handleTestEmail}
-              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#3A3550]/30 bg-white px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] hover:bg-[#3A3550] hover:text-[#F7F0E4]"
+              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#09234A]/30 bg-white px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] hover:bg-[#09234A] hover:text-[#F8F7F3]"
             >
               <Send className="h-3.5 w-3.5" />
               Test Mail
@@ -410,7 +410,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={exportCsv}
-              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#3A3550]/30 bg-white px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] hover:bg-[#3A3550] hover:text-[#F7F0E4]"
+              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#09234A]/30 bg-white px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] hover:bg-[#09234A] hover:text-[#F8F7F3]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -418,7 +418,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={fetchData}
-              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#3A3550]/30 bg-white px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] hover:bg-[#3A3550] hover:text-[#F7F0E4]"
+              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#09234A]/30 bg-white px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] hover:bg-[#09234A] hover:text-[#F8F7F3]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh
@@ -426,7 +426,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={handleLogout}
-              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full bg-[#3A3550] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] text-[#F7F0E4]"
+              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full bg-[#09234A] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] text-[#F8F7F3]"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out
@@ -437,75 +437,75 @@ export function AdminDashboard() {
 
       <main className="mx-auto max-w-[1360px] space-y-6 px-4 py-6 md:px-8">
         {testMailMsg && (
-          <div className="rounded-lg border border-[#3A3550]/20 bg-[#FAF4E8] px-4 py-2.5 text-sm">
+          <div className="rounded-lg border border-[#09234A]/20 bg-[#FFFFFF] px-4 py-2.5 text-sm">
             {testMailMsg}
           </div>
         )}
 
         {/* Health & KPI Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#3A3550]/15 bg-[#FAF4E8] p-4">
-            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#3A3550]/70">
+          <div className="rounded-xl border border-[#09234A]/15 bg-[#FFFFFF] p-4">
+            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#09234A]/70">
               <span>Live Visitors Now</span>
               <Activity className="h-4 w-4 text-emerald-700" />
             </div>
             <div className="font-display mt-2 text-4xl font-semibold">{visitors.length}</div>
-            <div className="mt-1 text-xs text-[#3A3550]/70">Active in last 90 seconds</div>
+            <div className="mt-1 text-xs text-[#09234A]/70">Active in last 90 seconds</div>
           </div>
 
-          <div className="rounded-xl border border-[#3A3550]/15 bg-[#FAF4E8] p-4">
-            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#3A3550]/70">
+          <div className="rounded-xl border border-[#09234A]/15 bg-[#FFFFFF] p-4">
+            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#09234A]/70">
               <span>Total Leads</span>
               <Users className="h-4 w-4" />
             </div>
             <div className="font-display mt-2 text-4xl font-semibold">{inquiries.length}</div>
-            <div className="mt-1 text-xs text-[#3A3550]/70">
+            <div className="mt-1 text-xs text-[#09234A]/70">
               {inquiries.filter((i) => i.status === 'new').length} awaiting first response
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#3A3550]/15 bg-[#FAF4E8] p-4">
-            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#3A3550]/70">
+          <div className="rounded-xl border border-[#09234A]/15 bg-[#FFFFFF] p-4">
+            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#09234A]/70">
               <span>Email Transport</span>
               <Mail className="h-4 w-4" />
             </div>
             <div className="font-display mt-2 text-2xl font-semibold uppercase">
               {health?.mail.configured ? `${health.mail.provider} Ready` : 'Not Configured'}
             </div>
-            <div className="mt-1 text-xs text-[#3A3550]/70">
+            <div className="mt-1 text-xs text-[#09234A]/70">
               {health?.mail.configured
                 ? `Delivers to ${BUSINESS_INFO.email}`
                 : 'Set SMTP_PASS or RESEND_API_KEY in Vercel'}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#3A3550]/15 bg-[#FAF4E8] p-4">
-            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#3A3550]/70">
+          <div className="rounded-xl border border-[#09234A]/15 bg-[#FFFFFF] p-4">
+            <div className="font-mono-tech flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#09234A]/70">
               <span>Security &amp; Store</span>
               <ShieldCheck className="h-4 w-4 text-emerald-700" />
             </div>
             <div className="font-display mt-2 text-2xl font-semibold uppercase">
               {health?.storage || 'Active'}
             </div>
-            <div className="mt-1 text-xs text-[#3A3550]/70">
+            <div className="mt-1 text-xs text-[#09234A]/70">
               CSP, Rate Limit, Origin &amp; HMAC Session active
             </div>
           </div>
         </div>
 
         {/* Live Visitors Feed */}
-        <section className="rounded-xl border border-[#3A3550]/15 bg-[#FAF4E8] p-5">
+        <section className="rounded-xl border border-[#09234A]/15 bg-[#FFFFFF] p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-xl font-semibold uppercase">
               Real-Time Active Customers on Site ({visitors.length})
             </h2>
-            <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.1em] text-[#3A3550]/65">
+            <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.1em] text-[#09234A]/65">
               Auto-updates every few seconds
             </span>
           </div>
 
           {visitors.length === 0 ? (
-            <p className="text-sm text-[#3A3550]/65">
+            <p className="text-sm text-[#09234A]/65">
               No active visitor heartbeats in the last 90 seconds. Open the homepage in another tab to watch real-time tracking live.
             </p>
           ) : (
@@ -513,7 +513,7 @@ export function AdminDashboard() {
               {visitors.map((v) => (
                 <div
                   key={v.sessionId}
-                  className="rounded-lg border border-[#3A3550]/15 bg-white/80 p-3.5 text-xs"
+                  className="rounded-lg border border-[#09234A]/15 bg-white/80 p-3.5 text-xs"
                 >
                   <div className="flex items-center justify-between font-medium">
                     <span className="inline-flex items-center gap-1.5">
@@ -524,18 +524,18 @@ export function AdminDashboard() {
                       )}
                       {v.os} · {v.browser}
                     </span>
-                    <span className="font-mono-tech rounded bg-[#FBE46D] px-2 py-0.5 text-[10px] uppercase">
+                    <span className="font-mono-tech rounded bg-[#F3C64E] px-2 py-0.5 text-[10px] uppercase">
                       {v.currentView}
                     </span>
                   </div>
-                  <div className="mt-1.5 flex items-center gap-1.5 text-[#3A3550]/75">
+                  <div className="mt-1.5 flex items-center gap-1.5 text-[#09234A]/75">
                     <Globe className="h-3 w-3" />
                     {[v.geo.city, v.geo.region, v.geo.country].filter(Boolean).join(', ') ||
                       'Local / Unknown'}
                     <span>· {v.timeOnSiteSec}s on site</span>
                   </div>
                   {v.viewedServices.length > 0 && (
-                    <div className="mt-1.5 truncate text-[11px] text-[#3A3550]/70">
+                    <div className="mt-1.5 truncate text-[11px] text-[#09234A]/70">
                       Viewed: {v.viewedServices.join(' → ')}
                     </div>
                   )}
@@ -548,7 +548,7 @@ export function AdminDashboard() {
         {/* Inquiries Master-Detail */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.05fr_1.2fr]">
           {/* List */}
-          <section className="rounded-xl border border-[#3A3550]/15 bg-[#FAF4E8] p-5">
+          <section className="rounded-xl border border-[#09234A]/15 bg-[#FFFFFF] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-display text-xl font-semibold uppercase">
                 Customer Inquiries ({filteredInquiries.length})
@@ -558,7 +558,7 @@ export function AdminDashboard() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, phone, city..."
-                className="w-full rounded-full border border-[#3A3550]/25 bg-white px-3.5 py-1.5 text-xs outline-none sm:w-52"
+                className="w-full rounded-full border border-[#09234A]/25 bg-white px-3.5 py-1.5 text-xs outline-none sm:w-52"
               />
             </div>
 
@@ -571,8 +571,8 @@ export function AdminDashboard() {
                     onClick={() => setStatusFilter(st)}
                     className={`font-mono-tech rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.08em] ${
                       statusFilter === st
-                        ? 'bg-[#3A3550] text-[#F7F0E4]'
-                        : 'border border-[#3A3550]/25 bg-white/70'
+                        ? 'bg-[#09234A] text-[#F8F7F3]'
+                        : 'border border-[#09234A]/25 bg-white/70'
                     }`}
                   >
                     {st}
@@ -583,7 +583,7 @@ export function AdminDashboard() {
 
             <div className="mt-4 max-h-[540px] space-y-2.5 overflow-y-auto pr-1">
               {filteredInquiries.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#3A3550]/65">
+                <p className="py-8 text-center text-sm text-[#09234A]/65">
                   No customer inquiries yet.
                 </p>
               ) : (
@@ -596,8 +596,8 @@ export function AdminDashboard() {
                       onClick={() => setSelectedId(item.id)}
                       className={`w-full rounded-lg border p-3.5 text-left transition ${
                         active
-                          ? 'border-[#3A3550] bg-white shadow-sm'
-                          : 'border-[#3A3550]/15 bg-white/60 hover:bg-white'
+                          ? 'border-[#09234A] bg-white shadow-sm'
+                          : 'border-[#09234A]/15 bg-white/60 hover:bg-white'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -606,7 +606,7 @@ export function AdminDashboard() {
                             {item.name}
                             {item.company ? ` · ${item.company}` : ''}
                           </div>
-                          <div className="font-mono-tech text-[11px] text-[#3A3550]/65">
+                          <div className="font-mono-tech text-[11px] text-[#09234A]/65">
                             {item.email} {item.phone ? `· ${item.phone}` : ''}
                           </div>
                         </div>
@@ -616,7 +616,7 @@ export function AdminDashboard() {
                           {item.status}
                         </span>
                       </div>
-                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#3A3550]/70">
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#09234A]/70">
                         <span>{item.services.join(', ') || 'General Inquiry'}</span>
                         <span>{new Date(item.createdAt).toLocaleString()}</span>
                       </div>
@@ -628,23 +628,23 @@ export function AdminDashboard() {
           </section>
 
           {/* Inspector */}
-          <section className="rounded-xl border border-[#3A3550]/15 bg-[#FAF4E8] p-5">
+          <section className="rounded-xl border border-[#09234A]/15 bg-[#FFFFFF] p-5">
             {!selectedInquiry ? (
-              <div className="flex h-64 items-center justify-center text-sm text-[#3A3550]/65">
+              <div className="flex h-64 items-center justify-center text-sm text-[#09234A]/65">
                 Select a customer inquiry to inspect real-time details.
               </div>
             ) : (
               <div className="space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#3A3550]/15 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#09234A]/15 pb-4">
                   <div>
-                    <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#3A3550]/65">
+                    <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#09234A]/65">
                       Lead ID · {selectedInquiry.id}
                     </div>
                     <h3 className="font-display mt-1 text-3xl font-semibold uppercase">
                       {selectedInquiry.name}
                     </h3>
                     {selectedInquiry.company && (
-                      <p className="text-sm text-[#3A3550]/75">{selectedInquiry.company}</p>
+                      <p className="text-sm text-[#09234A]/75">{selectedInquiry.company}</p>
                     )}
                   </div>
 
@@ -657,7 +657,7 @@ export function AdminDashboard() {
                         status: e.target.value as InquiryStatus,
                       })
                     }
-                    className="font-mono-tech rounded-full border border-[#3A3550]/35 bg-white px-4 py-1.5 text-xs uppercase"
+                    className="font-mono-tech rounded-full border border-[#09234A]/35 bg-white px-4 py-1.5 text-xs uppercase"
                   >
                     <option value="new">New</option>
                     <option value="contacted">Contacted</option>
@@ -673,7 +673,7 @@ export function AdminDashboard() {
                     href={`mailto:${selectedInquiry.email}?subject=${encodeURIComponent(
                       `Re: ${BUSINESS_INFO.name} Inquiry (${selectedInquiry.id})`
                     )}`}
-                    className="font-mono-tech inline-flex items-center gap-1.5 rounded-full bg-[#3A3550] px-4 py-2 text-[11px] uppercase tracking-[0.08em] text-[#F7F0E4]"
+                    className="font-mono-tech inline-flex items-center gap-1.5 rounded-full bg-[#09234A] px-4 py-2 text-[11px] uppercase tracking-[0.08em] text-[#F8F7F3]"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     {selectedInquiry.email}
@@ -682,7 +682,7 @@ export function AdminDashboard() {
                     <>
                       <a
                         href={`tel:${selectedInquiry.phone}`}
-                        className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#3A3550]/30 bg-white px-4 py-2 text-[11px] uppercase tracking-[0.08em]"
+                        className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#09234A]/30 bg-white px-4 py-2 text-[11px] uppercase tracking-[0.08em]"
                       >
                         <Phone className="h-3.5 w-3.5" />
                         {selectedInquiry.phone}
@@ -702,19 +702,19 @@ export function AdminDashboard() {
 
                 <div className="grid grid-cols-2 gap-3 rounded-lg bg-white/80 p-4 text-sm">
                   <div>
-                    <div className="font-mono-tech text-[10px] uppercase text-[#3A3550]/60">
+                    <div className="font-mono-tech text-[10px] uppercase text-[#09234A]/60">
                       Budget
                     </div>
                     <div className="font-medium">{selectedInquiry.budget}</div>
                   </div>
                   <div>
-                    <div className="font-mono-tech text-[10px] uppercase text-[#3A3550]/60">
+                    <div className="font-mono-tech text-[10px] uppercase text-[#09234A]/60">
                       Timeline
                     </div>
                     <div className="font-medium">{selectedInquiry.timeline}</div>
                   </div>
                   <div className="col-span-2">
-                    <div className="font-mono-tech text-[10px] uppercase text-[#3A3550]/60">
+                    <div className="font-mono-tech text-[10px] uppercase text-[#09234A]/60">
                       Requested Services
                     </div>
                     <div className="mt-1 flex flex-wrap gap-1.5">
@@ -724,7 +724,7 @@ export function AdminDashboard() {
                       ).map((s) => (
                         <span
                           key={s}
-                          className="font-mono-tech rounded-full bg-[#FBE46D] px-2.5 py-0.5 text-[10.5px]"
+                          className="font-mono-tech rounded-full bg-[#F3C64E] px-2.5 py-0.5 text-[10.5px]"
                         >
                           {s}
                         </span>
@@ -734,7 +734,7 @@ export function AdminDashboard() {
                 </div>
 
                 <div className="rounded-lg bg-white/80 p-4">
-                  <div className="font-mono-tech mb-1 text-[10px] uppercase text-[#3A3550]/60">
+                  <div className="font-mono-tech mb-1 text-[10px] uppercase text-[#09234A]/60">
                     Project Description
                   </div>
                   <p className="whitespace-pre-wrap text-sm leading-relaxed">
@@ -742,7 +742,7 @@ export function AdminDashboard() {
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-[#EFE5D2] p-4 text-xs leading-relaxed">
+                <div className="rounded-lg bg-[#F1EEE5] p-4 text-xs leading-relaxed">
                   <div className="font-mono-tech mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.1em]">
                     Real-Time Customer Intelligence
                   </div>
@@ -795,7 +795,7 @@ export function AdminDashboard() {
                       value={noteDraft}
                       onChange={(e) => setNoteDraft(e.target.value)}
                       placeholder="Call outcome, quote sent, next follow-up date..."
-                      className="w-full rounded-lg border border-[#3A3550]/25 bg-white p-3 text-sm outline-none"
+                      className="w-full rounded-lg border border-[#09234A]/25 bg-white p-3 text-sm outline-none"
                     />
                   </label>
                   <button
@@ -804,7 +804,7 @@ export function AdminDashboard() {
                     onClick={() =>
                       handleUpdateInquiry(selectedInquiry.id, { notes: noteDraft })
                     }
-                    className="font-mono-tech mt-2 rounded-full bg-[#3A3550] px-4 py-1.5 text-[11px] uppercase tracking-[0.1em] text-[#F7F0E4]"
+                    className="font-mono-tech mt-2 rounded-full bg-[#09234A] px-4 py-1.5 text-[11px] uppercase tracking-[0.1em] text-[#F8F7F3]"
                   >
                     {savingPatch ? 'Saving...' : 'Save Notes'}
                   </button>
