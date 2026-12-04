@@ -169,10 +169,11 @@ export function DesignTwoExperience() {
         const depth = (sine + 1) / 2;
         const panelActive = Boolean(selected);
         if (selected && !isSelected) scale = 0.35;
-        if (isSelected) scale = mobile ? 0.65 : 1.14;
-        const targetX = isSelected ? width * (mobile ? 0.5 : 0.28) : x;
-        const targetY = isSelected ? height * (mobile ? 0.24 : 0.5) : y;
-        node.style.transform = `translate3d(${targetX - bw / 2}px,${targetY - bh / 2}px,${Math.round(depth * 150)}px) rotateZ(${Math.cos(angle) * 9}deg) rotateY(${Math.sin(angle) * -13}deg) scale(${scale})`;
+        if (isSelected) scale = mobile ? 1.75 : 1.55;
+        const targetX = isSelected ? width * (mobile ? 0.5 : 0.26) : x;
+        const targetY = isSelected ? height * (mobile ? 0.20 : 0.5) : y;
+        const bookLeft = isSelected ? targetX - bw : targetX - bw / 2;
+        node.style.transform = `translate3d(${bookLeft}px,${targetY - bh / 2}px,${Math.round(depth * 150)}px) rotateZ(${isSelected ? 0 : Math.cos(angle) * 9}deg) rotateY(${isSelected ? 0 : Math.sin(angle) * -13}deg) scale(${scale})`;
         node.style.opacity = panelActive && !isSelected ? '0.2' : '1';
         node.style.zIndex = String(Math.round(depth * 100) + (isSelected ? 500 : 0));
         node.style.pointerEvents = panelActive && !isSelected ? 'none' : 'auto';
