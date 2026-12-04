@@ -183,6 +183,70 @@ export function renderPortraitCardCanvas(
   return canvas;
 }
 
+/** Compact gallery artwork: service name only; the clicked detail view is rendered separately. */
+export function renderGalleryBoardCanvas(
+  item: CatalogItem,
+  index: number,
+  w = 480,
+  h = 646
+): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return canvas;
+
+  const [bg, fg] = CARD_PALETTES[index % CARD_PALETTES.length];
+  const s = w / 512;
+  const inset = 12 * s;
+  const textWidth = w - 88 * s;
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = 4 * s;
+  ctx.strokeRect(inset, inset, w - inset * 2, h - inset * 2);
+
+  const titleLines: string[] = [];
+  let size = 64 * s;
+  const wrapTitle = () => {
+    ctx.font = `600 ${size}px Montserrat, sans-serif`;
+    titleLines.length = 0;
+    let line = '';
+    for (const word of item.title.split(/\s+/)) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (ctx.measureText(candidate).width > textWidth && line) {
+        titleLines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line) titleLines.push(line);
+  };
+
+  wrapTitle();
+  while (
+    (titleLines.length > 3 || titleLines.some((line) => ctx.measureText(line).width > textWidth)) &&
+    size > 38 * s
+  ) {
+    size -= 2 * s;
+    wrapTitle();
+  }
+
+  ctx.fillStyle = fg;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `600 ${size}px Montserrat, sans-serif`;
+  const lineHeight = size * 1.16;
+  const startY = h / 2 - ((titleLines.length - 1) * lineHeight) / 2;
+  titleLines.forEach((line, lineIndex) => {
+    ctx.fillText(line, w / 2, startY + lineIndex * lineHeight, textWidth);
+  });
+
+  return canvas;
+}
+
 export function renderSquareCardCanvas(
   item: CatalogItem,
   index: number,

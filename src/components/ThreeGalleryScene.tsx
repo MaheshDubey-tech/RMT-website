@@ -9,8 +9,8 @@ import {
 import * as THREE from 'three';
 import { CATALOG, SERVICE_ITEMS } from '@/data/catalog';
 import {
+  renderGalleryBoardCanvas,
   renderPlaqueCanvas,
-  renderPortraitCardCanvas,
   renderSquareCardCanvas,
 } from '@/lib/card-canvas';
 
@@ -352,7 +352,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       const plaqueGeom = track(new THREE.PlaneGeometry(0.92, (0.92 * 260) / 640));
 
       const cardTextures = CATALOG.map((item, i) =>
-        makeTex(renderPortraitCardCanvas(item, i, 480, 646, false))
+        makeTex(renderGalleryBoardCanvas(item, i, 480, 646))
       );
       const plaqueTextures = CATALOG.map((item) => makeTex(renderPlaqueCanvas(item)));
 
@@ -785,7 +785,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
             mesh.material.map.image = sq;
             mesh.material.map.needsUpdate = true;
           }
-          const ptCanvas = renderPortraitCardCanvas(item, i, 480, 646, false);
+          const ptCanvas = renderGalleryBoardCanvas(item, i, 480, 646);
           cardTextures[i].image = ptCanvas;
           cardTextures[i].needsUpdate = true;
           const plCanvas = renderPlaqueCanvas(item);
