@@ -86,7 +86,7 @@ export function DesignTwoExperience() {
       const mobile = window.innerWidth < 760;
       const radius = mobile ? Math.min(window.innerWidth * 0.82, 340) : 891;
       const cutoff = mobile ? 68 : 43;
-      const phase = (now - animationStartedAt) * 0.006;
+      const phase = (now - animationStartedAt) * 0.0035;
       cards.forEach((card, index) => {
         const angle = (((index * step + phase) % 360) + 540) % 360 - 180;
         if (Math.abs(angle) > cutoff) { card.style.visibility = 'hidden'; return; }
@@ -129,9 +129,8 @@ export function DesignTwoExperience() {
     const stage = stageRef.current;
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.ref-book'));
     let frame = 0;
-    const animationStartedAt = performance.now();
     const orbitWindow = 0.20;
-    const orbit = (now: number) => {
+    const orbit = () => {
       const width = window.innerWidth, height = window.innerHeight;
       const mobile = width < 760;
       stage.style.setProperty('--book-w', `${mobile ? Math.min(width * 0.30, 140) : Math.max(130, Math.min(width * 0.128, 230))}px`);
@@ -140,11 +139,11 @@ export function DesignTwoExperience() {
       const rx = (mobile ? 0.47 : 0.42) * width;
       const ry = (mobile ? 0.32 : 0.40) * height;
       const cx = width / 2, cy = height * (mobile ? 0.53 : 0.53);
-      const elapsed = (now - animationStartedAt) / 1000;
-      const speed = elapsed * 0.025;
+      const speed = ((Date.now() - startTime.current) / 1000) * 0.012;
       const nodesByElement = new Map(nodes.map((node) => [node.dataset.itemId || '', node]));
       const shown = filtered.map((book) => ({ book, node: nodesByElement.get(book.id) })).filter((entry): entry is { book: BookItem; node: HTMLElement } => Boolean(entry.node));
       shown.forEach(({ book, node }, index) => {
+        const isSelected = selected?.id === book.id;
         let x: number, y: number, scale: number;
         if (grid) {
           x = width / 2;
@@ -152,7 +151,7 @@ export function DesignTwoExperience() {
           scale = 1;
         } else {
           const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
-          if (!selected && itemPhase > orbitWindow) {
+          if (!isSelected && itemPhase > orbitWindow) {
             node.style.opacity = '0';
             node.style.pointerEvents = 'none';
             return;
@@ -168,7 +167,6 @@ export function DesignTwoExperience() {
         const angle = grid ? (index / Math.max(1, shown.length)) * Math.PI * 2 : (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
         const sine = Math.sin(angle);
         const depth = (sine + 1) / 2;
-        const isSelected = selected?.id === book.id;
         const panelActive = Boolean(selected);
         if (selected && !isSelected) scale = 0.35;
         if (isSelected) scale = mobile ? 0.65 : 1.14;
