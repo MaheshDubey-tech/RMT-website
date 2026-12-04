@@ -43,9 +43,14 @@ interface CamPose {
 
 const PI = Math.PI;
 const ST = (2 * PI) / 36;
-const PW = 1.36;
+const PW = 1.7;
 const PH = (PW * 763) / 567;
 const PY = 1.95;
+const GALLERY_OUTER_RADIUS = 23.4;
+const GALLERY_INNER_RADIUS = 17.6;
+const OUTER_CARD_RADIUS = GALLERY_OUTER_RADIUS - 0.02;
+const INNER_CARD_RADIUS = GALLERY_INNER_RADIUS + 0.02;
+const WALK_RADIUS = GALLERY_OUTER_RADIUS - 2.4;
 
 function createVerticalGradientTex(
   stops: [number, string][],
@@ -183,7 +188,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
 
       // Build 3D circular gallery architecture
       const outerWall = new THREE.Mesh(
-        track(new THREE.CylinderGeometry(18, 18, 6.2, 160, 1, true)),
+        track(new THREE.CylinderGeometry(GALLERY_OUTER_RADIUS, GALLERY_OUTER_RADIUS, 6.2, 160, 1, true)),
         track(
           new THREE.MeshBasicMaterial({
             map: track(
@@ -205,7 +210,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       outerWall.position.y = 3.1;
 
       const innerPillar = new THREE.Mesh(
-        track(new THREE.CylinderGeometry(12.2, 12.2, 6.2, 120, 1, true)),
+        track(new THREE.CylinderGeometry(GALLERY_INNER_RADIUS, GALLERY_INNER_RADIUS, 6.2, 120, 1, true)),
         track(
           new THREE.MeshBasicMaterial({
             map: track(
@@ -254,13 +259,13 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       }
 
       const floor = new THREE.Mesh(
-        track(new THREE.CircleGeometry(18, 160)),
+        track(new THREE.CircleGeometry(GALLERY_OUTER_RADIUS, 160)),
         track(new THREE.MeshBasicMaterial({ map: makeTex(floorCanvas) }))
       );
       floor.rotation.x = -PI / 2;
 
       const ceiling = new THREE.Mesh(
-        track(new THREE.CircleGeometry(18, 160)),
+        track(new THREE.CircleGeometry(GALLERY_OUTER_RADIUS, 160)),
         track(new THREE.MeshBasicMaterial({ color: 0xf4ecdd, side: THREE.BackSide }))
       );
       ceiling.rotation.x = -PI / 2;
@@ -270,8 +275,8 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
 
       // Fine museum moulding keeps the pale stone walls within the navy and gold palette.
       const moldingMaterial = track(new THREE.MeshBasicMaterial({ color: '#B89543' }));
-      const moldingGeometry = track(new THREE.TorusGeometry(18, 0.055, 8, 160));
-      const innerMoldingGeometry = track(new THREE.TorusGeometry(12.2, 0.045, 8, 120));
+      const moldingGeometry = track(new THREE.TorusGeometry(GALLERY_OUTER_RADIUS, 0.055, 8, 160));
+      const innerMoldingGeometry = track(new THREE.TorusGeometry(GALLERY_INNER_RADIUS, 0.045, 8, 120));
       for (const y of [0.22, 0.42, 5.78, 5.98]) {
         const outerTrim = new THREE.Mesh(moldingGeometry, moldingMaterial);
         outerTrim.rotation.x = PI / 2;
@@ -290,7 +295,8 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       for (let i = 0; i < 36; i++) {
         const angle = (i + 0.5) * ST;
         const pilaster = new THREE.Mesh(pilasterGeometry, pilasterMaterial);
-        pilaster.position.set(17.87 * Math.cos(angle), 3.1, 17.87 * Math.sin(angle));
+        const pilasterRadius = GALLERY_OUTER_RADIUS - 0.13;
+        pilaster.position.set(pilasterRadius * Math.cos(angle), 3.1, pilasterRadius * Math.sin(angle));
         pilaster.lookAt(0, 3.1, 0);
         ring.add(pilaster);
       }
@@ -311,7 +317,8 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       for (let i = 0; i < 8; i++) {
         const angle = (i * 2 * PI) / 8;
         const fixture = new THREE.Group();
-        fixture.position.set(15.55 * Math.cos(angle), 0, 15.55 * Math.sin(angle));
+        const pendantRadius = WALK_RADIUS - 0.05;
+        fixture.position.set(pendantRadius * Math.cos(angle), 0, pendantRadius * Math.sin(angle));
         const stem = new THREE.Mesh(pendantStemGeometry, pendantGold);
         stem.position.y = 5.72;
         const outerRing = new THREE.Mesh(pendantRingGeometry, pendantGold);
@@ -403,8 +410,8 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
         }
       };
 
-      for (let s = 0; s < 36; s++) hangCard(s * ST, 17.98, true, s);
-      for (let k = 0; k < 24; k++) hangCard(((k + 0.5) * 2 * PI) / 24, 12.22, false, k + 4);
+      for (let s = 0; s < 36; s++) hangCard(s * ST, OUTER_CARD_RADIUS, true, s);
+      for (let k = 0; k < 24; k++) hangCard(((k + 0.5) * 2 * PI) / 24, INNER_CARD_RADIUS, false, k + 4);
 
       let mode: SceneMode = 'start';
       let th = 0;
@@ -426,14 +433,16 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       const defaultTheta = () => 0.14 + (isPortrait() && smQuery.matches ? 0.9 * ST : 0);
       const walkPose = (t: number): CamPose =>
         isPortrait()
-          ? { th: t, r: 15.4, yaw: -0.42, y: 1.9, pitch: -0.1 }
-          : { th: t, r: 15.6, yaw: -0.3, y: 1.92, pitch: -0.12 };
+          ? { th: t, r: WALK_RADIUS - 0.2, yaw: -0.42, y: 1.9, pitch: -0.1 }
+          : { th: t, r: WALK_RADIUS, yaw: -0.3, y: 1.92, pitch: -0.12 };
 
       const focusPose = (a: number, outer: boolean): CamPose => {
         const p = isPortrait();
         return {
           th: a,
-          r: outer ? 18 - (p ? 5.2 : 4.26) : 12.2 + (p ? 5.2 : 4.26),
+          r: outer
+            ? OUTER_CARD_RADIUS - (p ? 5.2 : 4.26)
+            : INNER_CARD_RADIUS + (p ? 5.2 : 4.26),
           yaw: outer ? PI / 2 : -PI / 2,
           y: PY - (p ? 1.05 : 0.52),
           pitch: 0,
