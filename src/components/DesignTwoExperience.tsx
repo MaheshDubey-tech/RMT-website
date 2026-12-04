@@ -84,7 +84,7 @@ export function DesignTwoExperience() {
     const step = 360 / cards.length;
     const place = (now: number) => {
       const mobile = window.innerWidth <= 820 || window.matchMedia('(max-height: 500px) and (pointer: coarse)').matches;
-      const radius = mobile ? Math.min(window.innerWidth * 1.15, 520) : 891;
+      const radius = mobile ? Math.min(window.innerWidth * 1.35, 690) : 891;
       const cutoff = mobile ? 15 : 43;
       // phase is measured in degrees; phone cards move at a calm 12°/second.
       const phase = (now - animationStartedAt) * (mobile ? 0.012 : 0.0035);
@@ -134,19 +134,20 @@ export function DesignTwoExperience() {
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.ref-book'));
     let frame = 0;
     const orbitWindow = 0.20;
+    const continuousOrbit = category !== 'All' || Boolean(query.trim());
     const angleAtPhase = (phase: number) => phase <= orbitWindow
       ? (Math.PI / 4) + (Math.PI * 1.5) * (phase / orbitWindow)
       : (Math.PI / 4) + (Math.PI * 1.5) + (Math.PI * 0.5) * ((phase - orbitWindow) / (1 - orbitWindow));
     const orbit = () => {
       const width = window.innerWidth, height = window.innerHeight;
-      const mobile = width < 760;
+      const mobile = width <= 820;
       stage.style.setProperty('--book-w', `${mobile ? Math.min(width * 0.30, 140) : Math.max(130, Math.min(width * 0.128, 230))}px`);
       const bw = parseFloat(getComputedStyle(stage).getPropertyValue('--book-w')) || 180;
       const bh = bw * 1.327;
-      const rx = (mobile ? 0.47 : 0.42) * width;
-      const ry = (mobile ? 0.32 : 0.40) * height;
+      const rx = (mobile ? (continuousOrbit ? 0.34 : 0.47) : (continuousOrbit ? 0.36 : 0.42)) * width;
+      const ry = (mobile ? (continuousOrbit ? 0.25 : 0.32) : (continuousOrbit ? 0.32 : 0.40)) * height;
       const cx = width / 2, cy = height * (mobile ? 0.53 : 0.53);
-      const speed = ((Date.now() - startTime.current) / 1000) * 0.004;
+      const speed = ((Date.now() - startTime.current) / 1000) * (continuousOrbit ? 0.025 : 0.004);
       const nodesByElement = new Map(nodes.map((node) => [node.dataset.itemId || '', node]));
       const shown = filtered.map((book) => ({ book, node: nodesByElement.get(book.id) })).filter((entry): entry is { book: BookItem; node: HTMLElement } => Boolean(entry.node));
       shown.forEach(({ book, node }, index) => {
@@ -158,8 +159,8 @@ export function DesignTwoExperience() {
           scale = 1;
         } else {
           const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
-          orbitVisible = itemPhase <= orbitWindow;
-          const angle = angleAtPhase(itemPhase);
+          orbitVisible = continuousOrbit || (itemPhase > 0.025 && itemPhase <= orbitWindow - 0.025);
+          const angle = continuousOrbit ? itemPhase * Math.PI * 2 : angleAtPhase(itemPhase);
           const cosine = Math.cos(angle), sine = Math.sin(angle);
           x = cx + rx * cosine;
           y = cy + ry * sine;
@@ -167,7 +168,7 @@ export function DesignTwoExperience() {
           scale = (mobile ? 0.58 : 0.62) + depth * (mobile ? 0.14 : 0.16);
         }
         const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
-        const angle = grid ? (index / Math.max(1, shown.length)) * Math.PI * 2 : angleAtPhase(itemPhase);
+        const angle = grid || continuousOrbit ? (index / Math.max(1, shown.length) + (grid ? 0 : speed)) * Math.PI * 2 : angleAtPhase(itemPhase);
         const sine = Math.sin(angle);
         const depth = (sine + 1) / 2;
         const panelActive = Boolean(selected);
@@ -187,7 +188,7 @@ export function DesignTwoExperience() {
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [page, filtered, selected, grid]);
+  }, [page, filtered, selected, grid, category, query]);
 
   function moveBook(direction: number) {
     if (!selected) return;
@@ -260,6 +261,7 @@ export function DesignTwoExperience() {
             <button className="ref-metal-button ref-hero-button" type="button" onClick={() => openServices()}><span>Explore services</span></button>
           </div>
         </div>
+        <button className="ref-mobile-enquiry ref-metal-button" type="button" onClick={() => startInquiry()}><span>Start an enquiry</span></button>
         <a className="ref-whatsapp" href={BUSINESS_INFO.whatsappHref} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.3-2A13 13 0 1 0 16 3Zm0 2.3a10.7 10.7 0 1 1-6.1 19.3l-.4-.2-3.6 1.1 1.2-3.5-.3-.4A10.7 10.7 0 0 1 16 5.3Zm-4 5.5c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.6-.2-.8.2l-1 1.2c-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.4-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.4-.6.1-.3.1-.5 0-.7l-1-2.4c-.3-.6-.5-.5-.7-.5Z" /></svg></a>
       </section>
 
@@ -296,7 +298,7 @@ export function DesignTwoExperience() {
           <p>Planning · Branding · Marketing · Growth — from branding to lead generation.</p>
           <button className="ref-cta" type="button" onClick={() => setGrid((current) => !current)}>{grid ? 'Back to Orbit' : 'View Services'}</button>
           <div className="ref-chips" role="group" aria-label="Filter service books">
-            {CATEGORIES.map((item) => <button key={item} type="button" className={category === item ? 'is-active' : ''} onClick={() => setCategory(item)}>{item === 'All' ? `${item} ${SERVICE_ITEMS.length}` : `${item} ${item === 'Company' ? COMPANY_INFO.length : SERVICE_ITEMS.filter((service) => categoryFor(service.id) === item).length}`}</button>)}
+            {CATEGORIES.map((item) => <button key={item} type="button" className={category === item ? 'is-active' : ''} onClick={() => setCategory(item)}>{item}</button>)}
           </div>
           <span className="ref-result-count" aria-live="polite">{filtered.length} {category === 'All' ? 'books' : category === 'Company' ? 'company pages' : 'services'}</span>
         </div>
