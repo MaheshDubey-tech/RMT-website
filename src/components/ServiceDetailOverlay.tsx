@@ -21,10 +21,10 @@ export function ServiceDetailOverlay({
   onInquire,
 }: ServiceDetailOverlayProps) {
   const item: CatalogItem = CATALOG[index] || CATALOG[0];
-  const processItem = CATALOG[11];
-  const whyItem = CATALOG[10];
-  const valuesItem = CATALOG[9];
-  const industriesItem = CATALOG[12];
+  const processItem = CATALOG.find((catalogItem) => catalogItem.id === 'podcast') ?? CATALOG[11];
+  const whyItem = CATALOG.find((catalogItem) => catalogItem.id === 'instagram-management') ?? CATALOG[10];
+  const valuesItem = CATALOG.find((catalogItem) => catalogItem.id === 'social-paid') ?? CATALOG[9];
+  const industriesItem = CATALOG.find((catalogItem) => catalogItem.id === 'photography') ?? CATALOG[12];
 
   const related = [1, 2, 3, 4].map((offset) => {
     const nextIdx = (index + offset) % CATALOG.length;

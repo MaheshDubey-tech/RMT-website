@@ -7,7 +7,7 @@ import {
   useRef,
 } from 'react';
 import * as THREE from 'three';
-import { CATALOG, SERVICE_ITEMS } from '@/data/catalog';
+import { SERVICE_ITEMS } from '@/data/catalog';
 import {
   renderGalleryBoardCanvas,
   renderPlaqueCanvas,
@@ -351,10 +351,10 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       const cardGeom = track(new THREE.PlaneGeometry(PW, PH));
       const plaqueGeom = track(new THREE.PlaneGeometry(0.92, (0.92 * 260) / 640));
 
-      const cardTextures = CATALOG.map((item, i) =>
+      const cardTextures = SERVICE_ITEMS.map((item, i) =>
         makeTex(renderGalleryBoardCanvas(item, i, 480, 646))
       );
-      const plaqueTextures = CATALOG.map((item) => makeTex(renderPlaqueCanvas(item)));
+      const plaqueTextures = SERVICE_ITEMS.map((item) => makeTex(renderPlaqueCanvas(item)));
 
       const hits: THREE.Mesh[] = [];
       const firstHitByCatalogIdx = new Map<number, THREE.Mesh>();
@@ -365,7 +365,7 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       ];
 
       const hangCard = (angle: number, radius: number, outer: boolean, rawIdx: number) => {
-        const catalogIdx = rawIdx % CATALOG.length;
+        const catalogIdx = rawIdx % SERVICE_ITEMS.length;
         const g = new THREE.Group();
         g.position.set(radius * Math.cos(angle), 0, radius * Math.sin(angle));
         g.lookAt(outer ? 0 : g.position.x * 2, 0, outer ? 0 : g.position.z * 2);

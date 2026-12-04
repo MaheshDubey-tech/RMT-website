@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { CATALOG } from '@/data/catalog';
+import { CATALOG, SERVICE_ITEMS } from '@/data/catalog';
 
 interface CatalogListOverlayProps {
   thumbs: string[];
@@ -62,7 +62,7 @@ export function CatalogListOverlay({
             {(
               [
                 { id: 'all', label: `All (${CATALOG.length})` },
-                { id: 'service', label: 'Services (7)' },
+                { id: 'service', label: `Services (${SERVICE_ITEMS.length})` },
                 { id: 'company', label: 'About & Process (6)' },
               ] as const
             ).map((tab) => (
