@@ -1,296 +1,304 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowDownRight,
-  ArrowRight,
-  Check,
-  Menu,
-  MessageCircle,
-  Phone,
-  Search,
-  X,
-} from 'lucide-react';
-import { BUSINESS_INFO, SERVICE_ITEMS, type CatalogItem } from '@/data/catalog';
+import { ArrowRight, Search, X } from 'lucide-react';
+import { BUSINESS_INFO, CATALOG, SERVICE_ITEMS, type CatalogItem } from '@/data/catalog';
 import { InquiryDrawer } from './InquiryDrawer';
+import './ReferenceExperience.css';
 
-const GROUPS = [
-  { name: 'All services', ids: [] },
-  { name: 'Web & business systems', ids: ['website-development', 'app-development', 'crm-billing'] },
-  { name: 'AI & automation', ids: ['ai-business-automation', 'voice-ai', 'whatsapp-ai', 'booking-systems', 'custom-ai'] },
-  { name: 'Social & content', ids: ['social-organic', 'social-paid', 'instagram-reels-video-production', 'instagram-management', 'podcast', 'photography', 'influencer', 'corporate-films'] },
-  { name: 'Brand & PR', ids: ['founder-branding', 'awards', 'pr-media'] },
-  { name: 'Search & reputation', ids: ['google-ads', 'seo', 'google-business', 'geo', 'orm'] },
-  { name: 'Local campaigns', ids: ['outdoor', 'society-promotions', 'corporate-promotions', 'pamphlet', 'rickshaw'] },
-] as const;
+type BookItem = CatalogItem & { isService: boolean; cover: string; ink: string };
 
-const INDUSTRIES = [
-  'Healthcare',
-  'Real estate',
-  'Beauty & cosmetics',
-  'Transport & home maintenance',
-  'Interiors & architecture',
-  'Retail & ecommerce',
-  'Education',
-  'Hospitality',
-  'Professional services',
+const PALETTES: [string, string][] = [
+  ['#0b1f4a', '#fff'], ['#f5b800', '#0b1f4a'], ['#efe6d4', '#0b1f4a'],
+  ['#102a5c', '#fff'], ['#1d1d2b', '#fff'], ['#f7f1e3', '#0b1f4a'],
 ];
 
-function newSessionId() {
-  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : `rmt-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+const BOOKS: BookItem[] = CATALOG.map((item, index) => {
+  const [cover, ink] = PALETTES[item.accentPaletteIndex % PALETTES.length];
+  return { ...item, num: item.category === 'service' ? item.num : `C${index - SERVICE_ITEMS.length + 1}`, isService: item.category === 'service', cover, ink };
+});
+const COMPANY_INFO = BOOKS.filter((item) => !item.isService);
+const CATEGORIES = ['All', 'Build', 'AI', 'Social', 'Brand & PR', 'Search', 'Local', 'Company'];
+
+function categoryFor(id: string) {
+  if (['website-development', 'app-development', 'crm-billing'].includes(id)) return 'Build';
+  if (['ai-business-automation', 'voice-ai', 'whatsapp-ai', 'booking-systems', 'custom-ai'].includes(id)) return 'AI';
+  if (['social-organic', 'social-paid', 'instagram-reels-video-production', 'instagram-management', 'podcast', 'photography', 'influencer', 'corporate-films'].includes(id)) return 'Social';
+  if (['founder-branding', 'awards', 'pr-media'].includes(id)) return 'Brand & PR';
+  if (['google-ads', 'seo', 'google-business', 'geo', 'orm'].includes(id)) return 'Search';
+  return 'Local';
+}
+
+function createSessionId() {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `rmt-${Date.now()}`;
 }
 
 export function DesignTwoExperience() {
+  const [page, setPage] = useState<'home' | 'services'>('home');
   const [query, setQuery] = useState('');
-  const [activeGroup, setActiveGroup] = useState<string>('All services');
-  const [selectedService, setSelectedService] = useState<CatalogItem | null>(null);
-  const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [inquiryVersion, setInquiryVersion] = useState(0);
-  const [preselectedService, setPreselectedService] = useState<string | undefined>();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [category, setCategory] = useState('All');
+  const [selected, setSelected] = useState<BookItem | null>(null);
+  const [grid, setGrid] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerVersion, setDrawerVersion] = useState(0);
+  const [preselected, setPreselected] = useState<string>();
   const [sessionId, setSessionId] = useState('rmt-init');
-  const [viewedServices, setViewedServices] = useState<string[]>([]);
-  const startedAt = useRef(Date.now());
+  const [viewed, setViewed] = useState<string[]>([]);
+  const homeRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const orbitOffset = useRef(0);
+  const startTime = useRef(Date.now());
 
-  useEffect(() => setSessionId(newSessionId()), []);
+  const filtered = useMemo(() => {
+    const search = query.trim().toLocaleLowerCase();
+    return BOOKS.filter((item) => {
+      const categoryMatch = category === 'All' || (category === 'Company' ? !item.isService : item.isService && categoryFor(item.id) === category);
+      const searchMatch = !search || [item.title, item.tagline, ...item.paragraphs, ...item.bullets].join(' ').toLocaleLowerCase().includes(search);
+      return categoryMatch && searchMatch;
+    });
+  }, [category, query]);
+
+  useEffect(() => setSessionId(createSessionId()), []);
 
   useEffect(() => {
-    if (!selectedService) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedService(null);
+    const fit = () => {
+      const canvas = homeRef.current?.querySelector<HTMLElement>('.ref-canvas');
+      if (!canvas) return;
+      const k = Math.min(window.innerWidth / 1172, window.innerHeight / 560);
+      canvas.style.setProperty('--k', String(k));
+      canvas.style.setProperty('--fill', `${Math.max(0, window.innerHeight / k - 657)}px`);
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [selectedService]);
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+
+  useEffect(() => {
+    const ring = ringRef.current;
+    if (!ring) return;
+    const cards = Array.from(ring.children) as HTMLElement[];
+    let frame = 0;
+    let previous = performance.now();
+    let phase = -2;
+    const step = 360 / cards.length;
+    const place = (now: number) => {
+      const mobile = window.innerWidth < 760;
+      const radius = mobile ? Math.min(window.innerWidth * 0.82, 340) : 891;
+      const cutoff = mobile ? 68 : 43;
+      phase += (now - previous) * 0.006;
+      previous = now;
+      cards.forEach((card, index) => {
+        const angle = (((index * step + phase) % 360) + 540) % 360 - 180;
+        if (Math.abs(angle) > cutoff) { card.style.visibility = 'hidden'; return; }
+        const radians = (angle * Math.PI) / 180;
+        const cosine = Math.cos(radians);
+        card.style.visibility = 'visible';
+        card.style.transform = `translate3d(${radius * Math.sin(radians)}px,0,${radius * (1 - cosine)}px) rotateY(${-angle}deg)`;
+        card.style.filter = `brightness(${0.84 + 0.5 * (1 / cosine - 1)})`;
+      });
+      frame = requestAnimationFrame(place);
+    };
+    frame = requestAnimationFrame(place);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (sessionId === 'rmt-init') return;
-    const sendHeartbeat = () => {
-      fetch('/api/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        keepalive: true,
-        body: JSON.stringify({
-          sessionId,
-          currentView: inquiryOpen ? 'inquiry-drawer' : selectedService ? `detail:${selectedService.slug}` : 'design-two-home',
-          currentServiceTitle: selectedService?.title,
-          viewedServices,
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          language: navigator.language,
-          viewport: `${window.innerWidth}x${window.innerHeight}`,
-          referrer: document.referrer || undefined,
-          landingUrl: window.location.href,
-          timeOnSiteSec: Math.round((Date.now() - startedAt.current) / 1000),
-        }),
-      }).catch(() => undefined);
-    };
-    sendHeartbeat();
-    const interval = window.setInterval(sendHeartbeat, 25_000);
+    const send = () => fetch('/api/track', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ sessionId, currentView: selected ? `detail:${selected.slug}` : page, currentServiceTitle: selected?.title, viewedServices: viewed, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, language: navigator.language, viewport: `${innerWidth}x${innerHeight}`, referrer: document.referrer || undefined, landingUrl: location.href, timeOnSiteSec: Math.round((Date.now() - startTime.current) / 1000) }),
+    }).catch(() => undefined);
+    send();
+    const interval = window.setInterval(send, 25_000);
     return () => window.clearInterval(interval);
-  }, [sessionId, inquiryOpen, selectedService, viewedServices]);
+  }, [sessionId, selected, page, viewed]);
 
-  const filteredServices = useMemo(() => {
-    const group = GROUPS.find((item) => item.name === activeGroup);
-    const search = query.trim().toLocaleLowerCase();
-    return SERVICE_ITEMS.filter((item) => {
-      const groupMatch = !group || group.ids.length === 0 || (group.ids as readonly string[]).includes(item.id);
-      const searchMatch = !search || [item.title, item.tagline, ...item.paragraphs, ...item.bullets]
-        .join(' ')
-        .toLocaleLowerCase()
-        .includes(search);
-      return groupMatch && searchMatch;
-    });
-  }, [activeGroup, query]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setSelected(null); setDrawerOpen(false); }
+      if (event.key === '/' && page === 'services' && document.activeElement?.tagName !== 'INPUT') { event.preventDefault(); document.getElementById('ref-search')?.focus(); }
+      if (selected && event.key === 'ArrowRight') moveBook(1);
+      if (selected && event.key === 'ArrowLeft') moveBook(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
-  const chooseService = (service: CatalogItem) => {
-    setSelectedService(service);
-    setViewedServices((previous) => previous.includes(service.title)
-      ? previous
-      : [...previous, service.title].slice(-20));
-  };
+  useEffect(() => {
+    if (page !== 'services' || !stageRef.current) return;
+    const stage = stageRef.current;
+    const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.ref-book'));
+    let frame = 0;
+    let pointerStart: { x: number; y: number } | null = null;
+    const onPointerDown = (event: PointerEvent) => { pointerStart = { x: event.clientX, y: event.clientY }; };
+    const onPointerMove = (event: PointerEvent) => {
+      if (!pointerStart) return;
+      const dx = event.clientX - pointerStart.x;
+      orbitOffset.current += dx * 0.0014;
+      pointerStart.y = event.clientY;
+      pointerStart = { x: event.clientX, y: event.clientY };
+    };
+    const onPointerUp = () => { pointerStart = null; };
+    const onWheel = (event: WheelEvent) => { orbitOffset.current += (event.deltaY + event.deltaX) * 0.00018; };
+    stage.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    stage.addEventListener('wheel', onWheel, { passive: true });
+    const orbit = (now: number) => {
+      const width = window.innerWidth, height = window.innerHeight;
+      const mobile = width < 760;
+      stage.style.setProperty('--book-w', `${mobile ? Math.min(width * 0.30, 140) : Math.max(130, Math.min(width * 0.128, 230))}px`);
+      const bw = parseFloat(getComputedStyle(stage).getPropertyValue('--book-w')) || 180;
+      const bh = bw * 1.327;
+      const rx = (mobile ? 0.47 : 0.42) * width;
+      const ry = (mobile ? 0.32 : 0.40) * height;
+      const cx = width / 2, cy = height * (mobile ? 0.53 : 0.53);
+      const speed = (now - startTime.current) * 0.000018 + orbitOffset.current;
+      const nodesByElement = new Map(nodes.map((node) => [node.dataset.itemId || '', node]));
+      const shown = filtered.map((book) => ({ book, node: nodesByElement.get(book.id) })).filter((entry): entry is { book: BookItem; node: HTMLElement } => Boolean(entry.node));
+      shown.forEach(({ book, node }, index) => {
+        let x: number, y: number, scale: number;
+        if (grid) {
+          const columns = mobile ? 3 : 6;
+          const rows = Math.ceil(shown.length / columns);
+          const cellWidth = Math.min(width * 0.86 / columns, bw * (mobile ? 1.2 : 1.12));
+          const col = index % columns, row = Math.floor(index / columns);
+          x = width / 2 + (col - (columns - 1) / 2) * cellWidth;
+          y = height * 0.60 + (row - (rows - 1) / 2) * bh * (mobile ? .6 : .74);
+          scale = mobile ? .42 : Math.min(.72, height * .22 / bh);
+        } else {
+          const angle = ((index / Math.max(1, shown.length)) * Math.PI * 2) + speed;
+          const cosine = Math.cos(angle), sine = Math.sin(angle);
+          x = cx + rx * Math.sign(cosine) * Math.sqrt(Math.abs(cosine));
+          y = cy + ry * Math.sign(sine) * Math.sqrt(Math.abs(sine));
+          const depth = (sine + 1) / 2;
+          scale = (mobile ? 0.68 : 0.72) + depth * (mobile ? 0.25 : 0.35);
+        }
+        const angle = ((index / Math.max(1, shown.length)) * Math.PI * 2) + speed;
+        const sine = Math.sin(angle);
+        const depth = (sine + 1) / 2;
+        const isSelected = selected?.id === book.id;
+        if (selected && !isSelected) scale = 0.35;
+        if (isSelected) scale = mobile ? 0.65 : 1.14;
+        const panelActive = Boolean(selected);
+        const targetX = isSelected ? width * (mobile ? 0.5 : 0.28) : x;
+        const targetY = isSelected ? height * (mobile ? 0.30 : 0.5) : panelActive ? height * 0.5 + Math.sin(angle) * height * 0.52 : y;
+        node.style.transform = `translate3d(${targetX - bw / 2}px,${targetY - bh / 2}px,${Math.round(depth * 150)}px) rotateZ(${Math.cos(angle) * 9}deg) rotateY(${Math.sin(angle) * -13}deg) scale(${scale})`;
+        node.style.opacity = panelActive && !isSelected ? '0.24' : '1';
+        node.style.zIndex = String(Math.round(depth * 100) + (isSelected ? 500 : 0));
+        node.style.pointerEvents = panelActive && !isSelected ? 'none' : 'auto';
+      });
+      frame = requestAnimationFrame(orbit);
+    };
+    frame = requestAnimationFrame(orbit);
+    return () => {
+      cancelAnimationFrame(frame);
+      stage.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      stage.removeEventListener('wheel', onWheel);
+    };
+  }, [page, filtered, selected, grid]);
 
-  const startInquiry = (serviceTitle?: string) => {
-    setInquiryVersion((version) => version + 1);
-    setPreselectedService(serviceTitle);
-    setInquiryOpen(true);
-  };
+  function moveBook(direction: number) {
+    if (!selected) return;
+    const index = filtered.findIndex((item) => item.id === selected.id);
+    const next = filtered[(index + direction + filtered.length) % filtered.length];
+    if (next) selectBook(next);
+  }
+
+  function selectBook(book: BookItem) {
+    setSelected(book);
+    if (book.isService) setViewed((current) => current.includes(book.title) ? current : [...current, book.title].slice(-20));
+  }
+
+  function startInquiry(service?: string) {
+    setSelected(null);
+    setPreselected(service);
+    setDrawerVersion((version) => version + 1);
+    setDrawerOpen(true);
+  }
+
+  function openServices() { setPage('services'); setSelected(null); location.hash = 'services'; }
+  function goHome() { setPage('home'); setSelected(null); location.hash = 'home'; }
 
   return (
-    <main className="design-two min-h-screen bg-[#F6F3EC] text-[#142541]">
-      <header className="design-nav">
-        <a href="#top" className="design-brand" aria-label="Rainbow Media Tech home">
-          <span className="design-brand-mark">RMT</span>
-          <span className="design-brand-name">Rainbow Media Tech<small>Planning · Branding · Marketing · Growth</small></span>
-        </a>
-        <button className="design-menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-        <nav className={menuOpen ? 'design-links is-open' : 'design-links'} aria-label="Main navigation">
-          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#industries" onClick={() => setMenuOpen(false)}>Industries</a>
-          <button type="button" className="design-nav-cta" onClick={() => { setMenuOpen(false); startInquiry(); }}>Let&apos;s talk <ArrowRight size={15} /></button>
-        </nav>
-      </header>
-
-      <section id="top" className="design-hero">
-        <div className="design-hero-copy">
-          <p className="design-eyebrow"><span /> A growth marketing partner for ambitious businesses</p>
-          <h1>Build your brand.<br /><em>Grow your business.</em></h1>
-          <p className="design-hero-lede">Rainbow Media Tech brings planning, technology, marketing and creative production together to help established businesses build demand and generate a steady flow of qualified leads.</p>
-          <div className="design-hero-actions">
-            <a className="design-button design-button-gold" href="#services">Explore services <ArrowDownRight size={17} /></a>
-            <a className="design-text-link" href={BUSINESS_INFO.phoneHref}><Phone size={15} /> {BUSINESS_INFO.phoneDisplay}</a>
+    <main className="reference-site" data-view={page}>
+      <section className="ref-home" id="home" ref={homeRef} aria-label="Rainbow Media Tech home">
+        <i className="ref-stars ref-stars-a" aria-hidden="true" /><i className="ref-stars ref-stars-b" aria-hidden="true" />
+        <div className="ref-canvas">
+          <div className="ref-background" />
+          <div className="ref-home-ring" ref={ringRef} aria-label="Featured capabilities">
+            {SERVICE_ITEMS.map((service) => {
+              const [cover, ink] = PALETTES[service.accentPaletteIndex % PALETTES.length];
+              return <button key={service.id} type="button" className="ref-ring-card" style={{ background: cover, color: ink }} onClick={openServices} aria-label={`Explore ${service.title}`}>
+                <small>{service.num} · {categoryFor(service.id)}</small><b>{service.title}</b><i>{service.tagline}</i>{service.bullets.slice(0, 3).map((bullet) => <u key={bullet}>◆ {bullet}</u>)}<span className="ref-card-edge" />
+              </button>;
+            })}
           </div>
-          <p className="design-hero-note">A decade of leadership in marketing and business expansion at HUL &amp; P&amp;G.</p>
-        </div>
 
-        <div className="design-hero-art" aria-label="Selected Rainbow Media Tech capabilities">
-          <div className="design-orbit-label">One partner · 29 capabilities</div>
-          <button type="button" className="design-feature-card feature-back" onClick={() => chooseService(SERVICE_ITEMS[5])}>
-            <span>AI &amp; automation</span><strong>WhatsApp<br />Solutions</strong><small>Always on. Built around your customers.</small>
-          </button>
-          <button type="button" className="design-feature-card feature-mid" onClick={() => chooseService(SERVICE_ITEMS[8])}>
-            <span>Marketing</span><strong>Social<br />Growth</strong><small>Build an audience that trusts your brand.</small>
-          </button>
-          <button type="button" className="design-feature-card feature-front" onClick={() => chooseService(SERVICE_ITEMS[0])}>
-            <span>Digital foundations</span><strong>Websites<br />that work.</strong><small>Clear, fast and designed to convert.</small>
-            <i>RMT / 01</i>
-          </button>
-          <div className="design-art-rule" />
-        </div>
+          <aside className="ref-side ref-side-left"><h2>Who we are</h2><p>We&apos;re a full-service marketing partner for established businesses. We help you plan, build the brand, create demand and keep a steady flow of good leads coming in.</p><p>Business plan · Brand building · Lead generation · Measurable growth</p></aside>
+          <aside className="ref-side ref-side-right"><h2>Who we&apos;ve worked with</h2><p>Healthcare, real estate, beauty and cosmetics, transport and home maintenance, interiors and architecture, and more.</p><p>Led by a founder with 10+ years in marketing and expansion at HUL and P&amp;G.</p></aside>
 
-        <div className="design-hero-bottom">
-          <span>From business plan to brand building</span>
-          <span>Lead generation to measurable growth</span>
-          <a href="#about" aria-label="Scroll to about Rainbow Media Tech"><ArrowDownRight size={17} /></a>
-        </div>
-      </section>
-
-      <section className="design-proof" aria-label="Rainbow Media Tech at a glance">
-        <div><strong>10<span>+</span></strong><p>years of marketing<br />&amp; expansion leadership</p></div>
-        <div><strong>150<span>+</span></strong><p>clients across<br />diverse industries</p></div>
-        <div><strong>25<span>+</span></strong><p>in-house technology<br />&amp; marketing experts</p></div>
-        <p className="design-proof-note">Experienced leadership.<br />A team built to deliver.</p>
-      </section>
-
-      <section id="services" className="design-services">
-        <div className="design-section-head">
-          <div>
-            <p className="design-kicker">The complete service list</p>
-            <h2>Everything you need<br /><em>under one roof.</em></h2>
+          <div className="ref-browser" aria-label="Company overview">
+            <div className="ref-browser-bar"><span className="ref-browser-dots"><i /><i /><i /></span><span>rainbowmediatech.com — Who We Are</span></div>
+            <div className="ref-browser-page">
+              <div className="ref-proof"><div><b>10+ Years</b>Led marketing &amp; expansion at HUL &amp; P&amp;G</div><div><b>150+ Clients</b>From diverse industries</div><div><b>25+ Team</b>Experts in technology &amp; marketing</div></div>
+              <div className="ref-browser-contact"><a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a><a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a></div>
+              <button className="ref-metal-button ref-browser-cta" type="button" onClick={() => startInquiry()}><span>Start an enquiry</span></button>
+            </div>
           </div>
-          <p>Browse all {SERVICE_ITEMS.length} services from the brand book. Open any service for its full description and capabilities.</p>
-        </div>
 
-        <div className="design-service-tools">
-          <div className="design-filters" role="group" aria-label="Filter services by category">
-            {GROUPS.map((group) => (
-              <button key={group.name} type="button" className={activeGroup === group.name ? 'active' : ''} onClick={() => setActiveGroup(group.name)}>
-                {group.name}
-              </button>
-            ))}
-          </div>
-          <label className="design-search">
-            <Search size={16} />
-            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search services" aria-label="Search services" />
-            {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={15} /></button>}
-          </label>
-        </div>
-
-        <div className="design-results-meta" aria-live="polite">{filteredServices.length} services</div>
-        <div className="design-service-grid">
-          {filteredServices.map((service) => (
-            <button key={service.id} type="button" className="design-service-card" onClick={() => chooseService(service)}>
-              <span className="design-service-number">{service.num}<ArrowUpRightIcon /></span>
-              <span className="design-service-title">{service.title}</span>
-              <span className="design-service-tagline">{service.tagline}</span>
-              <span className="design-service-action">View details <ArrowRight size={14} /></span>
-            </button>
-          ))}
-          {filteredServices.length === 0 && <p className="design-empty">No services match “{query}”. Try another search.</p>}
-        </div>
-      </section>
-
-      <section id="about" className="design-about">
-        <div className="design-about-label"><span>01</span><span>Who we are</span></div>
-        <div className="design-about-copy">
-          <p className="design-kicker">A complete marketing partner</p>
-          <h2>We help good businesses<br />become <em>the obvious choice.</em></h2>
-          <p>We help established businesses plan their next stage, build a stronger brand, create demand and keep a steady flow of good leads coming in. Strategy, technology and creative work come together under one roof.</p>
-          <div className="design-about-pillars">
-            <span>Business planning</span><span>Brand building</span><span>Lead generation</span><span>Measurable growth</span>
+          <div className="ref-stack">
+            <nav className="ref-nav" aria-label="Main navigation">
+              <a className="ref-wordmark" href="#home" onClick={(event) => { event.preventDefault(); goHome(); }}><b>RMT</b><span>Rainbow<br />Media Tech</span></a>
+              <div className="ref-nav-links"><button onClick={openServices}>Planning</button><button onClick={openServices}>Branding</button><button onClick={openServices}>Marketing</button><button onClick={openServices}>Growth</button></div>
+              <button className="ref-metal-button ref-nav-button" type="button" onClick={openServices}><span>Our services</span></button>
+            </nav>
+            <div className="ref-badge"><i>RMT</i><b>Marketing, tech and media under one roof</b></div>
+            <h1 className="ref-title ref-title-one">Your complete</h1><h1 className="ref-title ref-title-two"><em>marketing partner</em></h1>
+            <p className="ref-sub ref-sub-one"><b>From branding to lead generation.</b></p><p className="ref-sub ref-sub-two">Websites, apps, AI, social media and on-ground campaigns, all from one team.</p>
+            <button className="ref-metal-button ref-hero-button" type="button" onClick={openServices}><span>Explore services</span></button>
           </div>
         </div>
-        <div className="design-founder-card">
-          <span className="design-founder-index">Leadership &amp; team</span>
-          <h3>A decade of experience.<br />A team ready to build.</h3>
-          <p>Led by a founder with 10+ years in marketing and business expansion at HUL and P&amp;G, supported by an in-house team of 25+ technology and marketing experts.</p>
-          <a href="#contact">Talk with our team <ArrowRight size={15} /></a>
-        </div>
+        <a className="ref-whatsapp" href={BUSINESS_INFO.whatsappHref} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><span>WA</span></a>
       </section>
 
-      <section id="industries" className="design-industries">
-        <div className="design-industries-intro">
-          <p className="design-kicker">Experience across sectors</p>
-          <h2>Different businesses.<br /><em>One thoughtful approach.</em></h2>
-          <p>Our founder has worked with businesses across these sectors and many more.</p>
+      <section className="ref-services" id="services" aria-label="All services">
+        <div className="ref-service-stage" ref={stageRef}>
+          {filtered.map((item) => <button key={item.id} className={`ref-book${selected?.id === item.id ? ' is-selected' : ''}`} data-item-id={item.id} type="button" onClick={() => selectBook(item)} aria-label={`Open ${item.title}`}>
+            <span className="ref-book-shadow" /><span className="ref-book-back" style={{ background: item.cover }} /><span className="ref-book-spine" style={{ background: `linear-gradient(90deg,${item.cover},rgba(255,255,255,.25),${item.cover})` }} /><span className="ref-book-edge" /><span className="ref-book-top" /><span className="ref-book-bottom" />
+            <span className="ref-book-pages"><small>{item.isService ? categoryFor(item.id).toUpperCase() : 'COMPANY INFORMATION'} · {item.num}</small><b>{item.title}</b><span>{item.paragraphs[0]}</span><ul>{item.bullets.slice(0, 4).map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></span>
+            <span className="ref-book-cover" style={{ background: item.cover, color: item.ink }}><small>RMT · {item.isService ? categoryFor(item.id).toUpperCase() : 'ABOUT'}</small><b>{item.title}</b><em>{item.tagline}</em><i className="ref-book-shine" /></span>
+          </button>)}
         </div>
-        <ul>{INDUSTRIES.map((industry, index) => <li key={industry}><span>{String(index + 1).padStart(2, '0')}</span>{industry}</li>)}</ul>
+        <div className="ref-service-top">
+          <span className="ref-pill ref-client-count">150+ clients · 25+ experts</span>
+          <button className="ref-service-wordmark" onClick={goHome} type="button"><em>Rainbow</em><br />Media Tech</button>
+          <div className="ref-top-actions"><label className="ref-pill ref-search"><Search size={14} /><input id="ref-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search services" aria-label="Search services" />{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={14} /></button>}</label><button className="ref-pill" type="button" onClick={goHome}>← Home</button></div>
+        </div>
+        <div className={`ref-center-copy${grid ? ' is-grid' : ''}${selected ? ' is-focused' : ''}`}>
+          <h2>One Partner for<br />Every Growing <em>Business.</em></h2>
+          <p>Planning · Branding · Marketing · Growth — from branding to lead generation.</p>
+          <button className="ref-cta" type="button" onClick={() => setGrid((current) => !current)}>{grid ? 'Back to Orbit' : 'View Services'}</button>
+          <div className="ref-chips" role="group" aria-label="Filter service books">
+            {CATEGORIES.map((item) => <button key={item} type="button" className={category === item ? 'is-active' : ''} onClick={() => setCategory(item)}>{item === 'All' ? `${item} ${SERVICE_ITEMS.length}` : `${item} ${item === 'Company' ? COMPANY_INFO.length : SERVICE_ITEMS.filter((service) => categoryFor(service.id) === item).length}`}</button>)}
+          </div>
+          <span className="ref-result-count" aria-live="polite">{filtered.length} {category === 'All' ? 'books' : category === 'Company' ? 'company pages' : 'services'}</span>
+        </div>
+        {selected && <aside className="ref-detail-panel" aria-live="polite">
+          <small>{selected.isService ? `${categoryFor(selected.id)} · Service ${selected.num}` : `Rainbow Media Tech · ${selected.num}`}</small>
+          <h2>{selected.title}</h2><p>{selected.tagline}</p>
+          {selected.paragraphs.map((paragraph) => <p className="ref-detail-description" key={paragraph}>{paragraph}</p>)}
+          {selected.bullets.length > 0 && <ul>{selected.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+          <div className="ref-detail-actions"><button className="ref-cta" type="button" onClick={() => startInquiry(selected.isService ? selected.title : undefined)}>Let&apos;s discuss <ArrowRight size={14} /></button><button className="ref-outline-cta" type="button" onClick={() => setSelected(null)}>All services</button></div>
+        </aside>}
+        {selected && <><button className="ref-close" type="button" onClick={() => setSelected(null)} aria-label="Close details"><X size={16} /></button><button className="ref-prev" type="button" onClick={() => moveBook(-1)} aria-label="Previous service">←</button><button className="ref-next" type="button" onClick={() => moveBook(1)} aria-label="Next service">→</button></>}
+        <p className="ref-hint">Drag to explore · Scroll to browse · Click a book to open</p>
+        <div className="ref-mode-switch"><button type="button" className={!grid ? 'is-active' : ''} onClick={() => setGrid(false)}>Orbit</button><button type="button" className={grid ? 'is-active' : ''} onClick={() => setGrid(true)}>Grid</button></div>
       </section>
-
-      <section id="contact" className="design-contact">
-        <div>
-          <p className="design-kicker">A practical next step</p>
-          <h2>Let&apos;s plan<br /><em>what comes next.</em></h2>
-          <p>Tell us where you want to take your business. We&apos;ll help shape the right mix of services for your goals.</p>
-        </div>
-        <div className="design-contact-actions">
-          <button type="button" className="design-button design-button-gold" onClick={() => startInquiry()}>Start a conversation <ArrowRight size={16} /></button>
-          <a href={BUSINESS_INFO.whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp</a>
-          <a href={`mailto:${BUSINESS_INFO.email}`}><span className="design-contact-label">Email</span>{BUSINESS_INFO.email}</a>
-          <a href={BUSINESS_INFO.phoneHref}><span className="design-contact-label">Call</span>{BUSINESS_INFO.phoneDisplay}</a>
-        </div>
-      </section>
-
-      <footer className="design-footer">
-        <a href="#top" className="design-brand">
-          <span className="design-brand-mark">RMT</span>
-          <span className="design-brand-name">Rainbow Media Tech<small>Planning · Branding · Marketing · Growth</small></span>
-        </a>
-        <span>Vasai, Maharashtra · Serving clients worldwide</span>
-        <span>© {new Date().getFullYear()} Rainbow Media Tech</span>
-      </footer>
-
-      {selectedService && (
-        <div className="design-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedService(null); }}>
-          <section className="design-dialog" role="dialog" aria-modal="true" aria-labelledby="service-dialog-title">
-            <button type="button" className="design-dialog-close" onClick={() => setSelectedService(null)} aria-label="Close service details"><X size={19} /></button>
-            <p className="design-kicker">Service {selectedService.num} / {SERVICE_ITEMS.length}</p>
-            <h2 id="service-dialog-title">{selectedService.title}</h2>
-            <p className="design-dialog-tagline">{selectedService.tagline}</p>
-            <div className="design-dialog-copy">{selectedService.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            <ul>{selectedService.bullets.map((bullet) => <li key={bullet}><Check size={16} />{bullet}</li>)}</ul>
-            <button type="button" className="design-button design-button-navy" onClick={() => { setSelectedService(null); startInquiry(selectedService.title); }}>Discuss this service <ArrowRight size={16} /></button>
-          </section>
-        </div>
-      )}
-
-      <InquiryDrawer
-        key={inquiryVersion}
-        open={inquiryOpen}
-        preselectedService={preselectedService}
-        sessionId={sessionId}
-        viewedServices={viewedServices}
-        sessionStartMs={startedAt.current}
-        onClose={() => setInquiryOpen(false)}
-      />
+      <InquiryDrawer key={drawerVersion} open={drawerOpen} preselectedService={preselected} sessionId={sessionId} viewedServices={viewed} sessionStartMs={startTime.current} onClose={() => setDrawerOpen(false)} />
     </main>
   );
-}
-
-function ArrowUpRightIcon() {
-  return <ArrowDownRight className="design-arrow-up-right" size={16} />;
 }
