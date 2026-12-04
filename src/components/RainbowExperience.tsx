@@ -475,9 +475,11 @@ export function RainbowExperience() {
                 ? `${focusedItem.num} · ${focusedItem.tagline}`
                 : BUSINESS_INFO.motto}
             </div>
-            <h2 className="font-display m-0 text-[clamp(32px,5vw,64px)] font-semibold uppercase leading-[0.95] tracking-[0.005em]">
-              {focusedItem ? focusedItem.title : 'Our Services'}
-            </h2>
+            {focusedItem && (
+              <h2 className="font-display m-0 text-[clamp(32px,5vw,64px)] font-semibold uppercase leading-[0.95] tracking-[0.005em]">
+                {focusedItem.title}
+              </h2>
+            )}
             <div className="pointer-events-auto mt-3 flex justify-end gap-4">
               {focusedIndex !== null && (
                 <button
