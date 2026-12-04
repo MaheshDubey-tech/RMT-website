@@ -130,6 +130,9 @@ export function DesignTwoExperience() {
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.ref-book'));
     let frame = 0;
     const orbitWindow = 0.20;
+    const angleAtPhase = (phase: number) => phase <= orbitWindow
+      ? (Math.PI / 4) + (Math.PI * 1.5) * (phase / orbitWindow)
+      : (Math.PI / 4) + (Math.PI * 1.5) + (Math.PI * 0.5) * ((phase - orbitWindow) / (1 - orbitWindow));
     const orbit = () => {
       const width = window.innerWidth, height = window.innerHeight;
       const mobile = width < 760;
@@ -152,7 +155,7 @@ export function DesignTwoExperience() {
         } else {
           const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
           orbitVisible = itemPhase <= orbitWindow;
-          const angle = (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
+          const angle = angleAtPhase(itemPhase);
           const cosine = Math.cos(angle), sine = Math.sin(angle);
           x = cx + rx * cosine;
           y = cy + ry * sine;
@@ -160,7 +163,7 @@ export function DesignTwoExperience() {
           scale = (mobile ? 0.58 : 0.62) + depth * (mobile ? 0.14 : 0.16);
         }
         const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
-        const angle = grid ? (index / Math.max(1, shown.length)) * Math.PI * 2 : (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
+        const angle = grid ? (index / Math.max(1, shown.length)) * Math.PI * 2 : angleAtPhase(itemPhase);
         const sine = Math.sin(angle);
         const depth = (sine + 1) / 2;
         const panelActive = Boolean(selected);
