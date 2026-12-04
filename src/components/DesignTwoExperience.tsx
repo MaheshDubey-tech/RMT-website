@@ -83,13 +83,17 @@ export function DesignTwoExperience() {
     const animationStartedAt = performance.now();
     const step = 360 / cards.length;
     const place = (now: number) => {
-      const mobile = window.innerWidth < 760;
-      const radius = mobile ? Math.min(window.innerWidth * 0.82, 340) : 891;
-      const cutoff = mobile ? 68 : 43;
-      const phase = (now - animationStartedAt) * 0.0035;
+      const mobile = window.innerWidth <= 820;
+      const radius = mobile ? Math.min(window.innerWidth * 1.15, 520) : 891;
+      const cutoff = mobile ? 15 : 43;
+      // phase is measured in degrees; phone cards move at a readable 25°/second.
+      const phase = (now - animationStartedAt) * (mobile ? 0.025 : 0.0035);
       cards.forEach((card, index) => {
         const angle = (((index * step + phase) % 360) + 540) % 360 - 180;
-        if (Math.abs(angle) > cutoff) { card.style.visibility = 'hidden'; return; }
+        if (Math.abs(angle) > cutoff) {
+          if (card.style.visibility !== 'hidden') card.style.visibility = 'hidden';
+          return;
+        }
         const radians = (angle * Math.PI) / 180;
         const cosine = Math.cos(radians);
         card.style.visibility = 'visible';
