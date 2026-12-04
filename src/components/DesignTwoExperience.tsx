@@ -50,6 +50,7 @@ export function DesignTwoExperience() {
   const stageRef = useRef<HTMLDivElement>(null);
   const startTime = useRef(Date.now());
   const touchStartY = useRef<number | null>(null);
+  const bookMotion = useRef(new Map<string, { x: number; y: number; z: number; scale: number; tilt: number; opacity: number }>());
 
   const filtered = useMemo(() => {
     const search = query.trim().toLocaleLowerCase();
@@ -130,7 +131,11 @@ export function DesignTwoExperience() {
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.ref-book'));
     let frame = 0;
     const orbitWindow = 0.20;
+    let previousFrame = performance.now();
     const orbit = () => {
+      const now = performance.now();
+      const easing = 1 - Math.exp(-14 * Math.min((now - previousFrame) / 1000, 0.05));
+      previousFrame = now;
       const width = window.innerWidth, height = window.innerHeight;
       const mobile = width < 760;
       stage.style.setProperty('--book-w', `${mobile ? Math.min(width * 0.30, 140) : Math.max(130, Math.min(width * 0.128, 230))}px`);
@@ -139,44 +144,52 @@ export function DesignTwoExperience() {
       const rx = (mobile ? 0.47 : 0.42) * width;
       const ry = (mobile ? 0.32 : 0.40) * height;
       const cx = width / 2, cy = height * (mobile ? 0.53 : 0.53);
-      const speed = ((Date.now() - startTime.current) / 1000) * 0.004;
+      const speed = ((now - startTime.current) / 1000) * 0.004;
       const nodesByElement = new Map(nodes.map((node) => [node.dataset.itemId || '', node]));
       const shown = filtered.map((book) => ({ book, node: nodesByElement.get(book.id) })).filter((entry): entry is { book: BookItem; node: HTMLElement } => Boolean(entry.node));
-      shown.forEach(({ book, node }, index) => {
+      shown.forEach(({ book, node }) => {
         const isSelected = selected?.id === book.id;
-        let x: number, y: number, scale: number;
+        const catalogIndex = BOOKS.findIndex((item) => item.id === book.id);
+        let x: number, y: number, scale: number, opacity = 1;
         if (grid) {
           x = width / 2;
           y = height / 2;
           scale = 1;
         } else {
-          const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
-          if (!isSelected && itemPhase > orbitWindow) {
-            node.style.opacity = '0';
-            node.style.pointerEvents = 'none';
-            return;
-          }
+          const itemPhase = ((catalogIndex / BOOKS.length) + speed) % 1;
+          const visible = itemPhase <= orbitWindow;
           const angle = (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
           const cosine = Math.cos(angle), sine = Math.sin(angle);
           x = cx + rx * cosine;
           y = cy + ry * sine;
           const depth = (sine + 1) / 2;
           scale = (mobile ? 0.58 : 0.62) + depth * (mobile ? 0.14 : 0.16);
+          if (!visible) opacity = 0;
         }
-        const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
-        const angle = grid ? (index / Math.max(1, shown.length)) * Math.PI * 2 : (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
+        const itemPhase = ((catalogIndex / BOOKS.length) + speed) % 1;
+        const angle = grid ? (catalogIndex / BOOKS.length) * Math.PI * 2 : (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
         const sine = Math.sin(angle);
         const depth = (sine + 1) / 2;
         const panelActive = Boolean(selected);
-        if (selected && !isSelected) scale = 0.35;
-        if (isSelected) scale = mobile ? 1.75 : 1.55;
-        const targetX = isSelected ? width * (mobile ? 0.5 : 0.26) : x;
+        if (selected && !isSelected) { scale = 0.35; opacity = Math.min(opacity, 0.2); }
+        if (isSelected) { scale = mobile ? 1.1 : 1.32; opacity = 1; }
+        const targetX = isSelected ? width * (mobile ? 0.5 : 0.39) : x;
         const targetY = isSelected ? height * (mobile ? 0.20 : 0.5) : y;
         const bookLeft = isSelected ? targetX - bw : targetX - bw / 2;
-        node.style.transform = `translate3d(${bookLeft}px,${targetY - bh / 2}px,${Math.round(depth * 150)}px) rotateZ(${isSelected ? 0 : Math.cos(angle) * 9}deg) rotateY(${isSelected ? 0 : Math.sin(angle) * -13}deg) scale(${scale})`;
-        node.style.opacity = panelActive && !isSelected ? '0.2' : '1';
+        const targetTilt = isSelected ? 0 : Math.cos(angle) * 9;
+        const targetDepth = Math.round(depth * 150);
+        const pose = bookMotion.current.get(book.id) ?? { x: bookLeft, y: targetY - bh / 2, z: targetDepth, scale, tilt: targetTilt, opacity };
+        pose.x += (bookLeft - pose.x) * easing;
+        pose.y += (targetY - bh / 2 - pose.y) * easing;
+        pose.z += (targetDepth - pose.z) * easing;
+        pose.scale += (scale - pose.scale) * easing;
+        pose.tilt += (targetTilt - pose.tilt) * easing;
+        pose.opacity += (opacity - pose.opacity) * easing;
+        bookMotion.current.set(book.id, pose);
+        node.style.transform = `translate3d(${pose.x}px,${pose.y}px,${pose.z}px) rotateZ(${pose.tilt}deg) rotateY(${isSelected ? 0 : Math.sin(angle) * -13}deg) scale(${pose.scale})`;
+        node.style.opacity = String(pose.opacity);
         node.style.zIndex = String(Math.round(depth * 100) + (isSelected ? 500 : 0));
-        node.style.pointerEvents = panelActive && !isSelected ? 'none' : 'auto';
+        node.style.pointerEvents = panelActive && !isSelected || opacity < 0.5 ? 'none' : 'auto';
       });
       frame = requestAnimationFrame(orbit);
     };
@@ -280,7 +293,7 @@ export function DesignTwoExperience() {
           {filtered.map((item) => <button key={item.id} className={`ref-book${selected?.id === item.id ? ' is-selected' : ''}`} data-item-id={item.id} type="button" onClick={() => selectBook(item)} aria-label={`Open ${item.title}`}>
             <span className="ref-book-shadow" /><span className="ref-book-back" style={{ background: item.cover }} /><span className="ref-book-spine" style={{ background: `linear-gradient(90deg,${item.cover},rgba(255,255,255,.25),${item.cover})` }} /><span className="ref-book-edge" /><span className="ref-book-top" /><span className="ref-book-bottom" />
             <span className="ref-book-pages"><small>{item.isService ? categoryFor(item.id).toUpperCase() : 'COMPANY INFORMATION'} · {item.num}</small><b>{item.title}</b><span>{item.paragraphs[0]}</span><ul>{item.bullets.slice(0, 4).map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></span>
-            <span className="ref-book-cover" style={{ background: item.cover, color: item.ink }}><small>RMT · {item.isService ? categoryFor(item.id).toUpperCase() : 'ABOUT'}</small><b>{item.title}</b><em>{item.tagline}</em><i className="ref-book-shine" /></span>
+            <span className="ref-book-cover" style={{ background: item.cover, color: item.ink }}><small>RMT · {item.isService ? categoryFor(item.id).toUpperCase() : 'ABOUT'}</small><b>{item.title}</b><em>{item.tagline}</em><span className="ref-book-inside-cover" aria-hidden="true"><small>RMT · {item.isService ? categoryFor(item.id).toUpperCase() : 'ABOUT'}</small><b>{item.title}</b><em>{item.tagline}</em></span><i className="ref-book-shine" /></span>
           </button>)}
         </div>
         <div className="ref-service-top">
