@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight, Menu, Search, X } from 'lucide-react';
 import { BUSINESS_INFO, CATALOG, SERVICE_ITEMS, type CatalogItem } from '@/data/catalog';
 import { InquiryDrawer } from './InquiryDrawer';
 import './ReferenceExperience.css';
@@ -39,6 +39,7 @@ export function DesignTwoExperience() {
   const [category, setCategory] = useState('All');
   const [selected, setSelected] = useState<BookItem | null>(null);
   const [grid, setGrid] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerVersion, setDrawerVersion] = useState(0);
   const [preselected, setPreselected] = useState<string>();
@@ -47,8 +48,8 @@ export function DesignTwoExperience() {
   const homeRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const orbitOffset = useRef(0);
   const startTime = useRef(Date.now());
+  const touchStartY = useRef<number | null>(null);
 
   const filtered = useMemo(() => {
     const search = query.trim().toLocaleLowerCase();
@@ -79,15 +80,13 @@ export function DesignTwoExperience() {
     if (!ring) return;
     const cards = Array.from(ring.children) as HTMLElement[];
     let frame = 0;
-    let previous = performance.now();
-    let phase = -2;
+    const animationStartedAt = performance.now();
     const step = 360 / cards.length;
     const place = (now: number) => {
       const mobile = window.innerWidth < 760;
       const radius = mobile ? Math.min(window.innerWidth * 0.82, 340) : 891;
       const cutoff = mobile ? 68 : 43;
-      phase += (now - previous) * 0.006;
-      previous = now;
+      const phase = (now - animationStartedAt) * 0.006;
       cards.forEach((card, index) => {
         const angle = (((index * step + phase) % 360) + 540) % 360 - 180;
         if (Math.abs(angle) > cutoff) { card.style.visibility = 'hidden'; return; }
@@ -130,21 +129,8 @@ export function DesignTwoExperience() {
     const stage = stageRef.current;
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.ref-book'));
     let frame = 0;
-    let pointerStart: { x: number; y: number } | null = null;
-    const onPointerDown = (event: PointerEvent) => { pointerStart = { x: event.clientX, y: event.clientY }; };
-    const onPointerMove = (event: PointerEvent) => {
-      if (!pointerStart) return;
-      const dx = event.clientX - pointerStart.x;
-      orbitOffset.current += dx * 0.0014;
-      pointerStart.y = event.clientY;
-      pointerStart = { x: event.clientX, y: event.clientY };
-    };
-    const onPointerUp = () => { pointerStart = null; };
-    const onWheel = (event: WheelEvent) => { orbitOffset.current += (event.deltaY + event.deltaX) * 0.00018; };
-    stage.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    stage.addEventListener('wheel', onWheel, { passive: true });
+    const animationStartedAt = performance.now();
+    const orbitWindow = 0.20;
     const orbit = (now: number) => {
       const width = window.innerWidth, height = window.innerHeight;
       const mobile = width < 760;
@@ -154,38 +140,42 @@ export function DesignTwoExperience() {
       const rx = (mobile ? 0.47 : 0.42) * width;
       const ry = (mobile ? 0.32 : 0.40) * height;
       const cx = width / 2, cy = height * (mobile ? 0.53 : 0.53);
-      const speed = (now - startTime.current) * 0.000018 + orbitOffset.current;
+      const elapsed = (now - animationStartedAt) / 1000;
+      const speed = elapsed * 0.025;
       const nodesByElement = new Map(nodes.map((node) => [node.dataset.itemId || '', node]));
       const shown = filtered.map((book) => ({ book, node: nodesByElement.get(book.id) })).filter((entry): entry is { book: BookItem; node: HTMLElement } => Boolean(entry.node));
       shown.forEach(({ book, node }, index) => {
         let x: number, y: number, scale: number;
         if (grid) {
-          const columns = mobile ? 3 : 6;
-          const rows = Math.ceil(shown.length / columns);
-          const cellWidth = Math.min(width * 0.86 / columns, bw * (mobile ? 1.2 : 1.12));
-          const col = index % columns, row = Math.floor(index / columns);
-          x = width / 2 + (col - (columns - 1) / 2) * cellWidth;
-          y = height * 0.60 + (row - (rows - 1) / 2) * bh * (mobile ? .6 : .74);
-          scale = mobile ? .42 : Math.min(.72, height * .22 / bh);
+          x = width / 2;
+          y = height / 2;
+          scale = 1;
         } else {
-          const angle = ((index / Math.max(1, shown.length)) * Math.PI * 2) + speed;
+          const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
+          if (!selected && itemPhase > orbitWindow) {
+            node.style.opacity = '0';
+            node.style.pointerEvents = 'none';
+            return;
+          }
+          const angle = (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
           const cosine = Math.cos(angle), sine = Math.sin(angle);
-          x = cx + rx * Math.sign(cosine) * Math.sqrt(Math.abs(cosine));
-          y = cy + ry * Math.sign(sine) * Math.sqrt(Math.abs(sine));
+          x = cx + rx * cosine;
+          y = cy + ry * sine;
           const depth = (sine + 1) / 2;
-          scale = (mobile ? 0.68 : 0.72) + depth * (mobile ? 0.25 : 0.35);
+          scale = (mobile ? 0.58 : 0.62) + depth * (mobile ? 0.14 : 0.16);
         }
-        const angle = ((index / Math.max(1, shown.length)) * Math.PI * 2) + speed;
+        const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
+        const angle = grid ? (index / Math.max(1, shown.length)) * Math.PI * 2 : (Math.PI / 4) + (Math.PI * 1.5) * Math.min(1, itemPhase / orbitWindow);
         const sine = Math.sin(angle);
         const depth = (sine + 1) / 2;
         const isSelected = selected?.id === book.id;
+        const panelActive = Boolean(selected);
         if (selected && !isSelected) scale = 0.35;
         if (isSelected) scale = mobile ? 0.65 : 1.14;
-        const panelActive = Boolean(selected);
         const targetX = isSelected ? width * (mobile ? 0.5 : 0.28) : x;
-        const targetY = isSelected ? height * (mobile ? 0.30 : 0.5) : panelActive ? height * 0.5 + Math.sin(angle) * height * 0.52 : y;
+        const targetY = isSelected ? height * (mobile ? 0.24 : 0.5) : y;
         node.style.transform = `translate3d(${targetX - bw / 2}px,${targetY - bh / 2}px,${Math.round(depth * 150)}px) rotateZ(${Math.cos(angle) * 9}deg) rotateY(${Math.sin(angle) * -13}deg) scale(${scale})`;
-        node.style.opacity = panelActive && !isSelected ? '0.24' : '1';
+        node.style.opacity = panelActive && !isSelected ? '0.2' : '1';
         node.style.zIndex = String(Math.round(depth * 100) + (isSelected ? 500 : 0));
         node.style.pointerEvents = panelActive && !isSelected ? 'none' : 'auto';
       });
@@ -194,10 +184,6 @@ export function DesignTwoExperience() {
     frame = requestAnimationFrame(orbit);
     return () => {
       cancelAnimationFrame(frame);
-      stage.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      stage.removeEventListener('wheel', onWheel);
     };
   }, [page, filtered, selected, grid]);
 
@@ -209,6 +195,7 @@ export function DesignTwoExperience() {
   }
 
   function selectBook(book: BookItem) {
+    setGrid(false);
     setSelected(book);
     if (book.isService) setViewed((current) => current.includes(book.title) ? current : [...current, book.title].slice(-20));
   }
@@ -220,19 +207,21 @@ export function DesignTwoExperience() {
     setDrawerOpen(true);
   }
 
-  function openServices() { setPage('services'); setSelected(null); location.hash = 'services'; }
+  function openServices(book?: BookItem) { setPage('services'); setGrid(false); setNavOpen(false); setSelected(book || null); location.hash = 'services'; if (book?.isService) setViewed((current) => current.includes(book.title) ? current : [...current, book.title].slice(-20)); }
+  function openCompanyPage(id: string) { const book = COMPANY_INFO.find((item) => item.id === id); if (book) openServices(book); }
   function goHome() { setPage('home'); setSelected(null); location.hash = 'home'; }
 
   return (
+    <>
     <main className="reference-site" data-view={page}>
-      <section className="ref-home" id="home" ref={homeRef} aria-label="Rainbow Media Tech home">
+      <section className="ref-home" id="home" ref={homeRef} aria-label="Rainbow Media Tech home" onWheel={(event) => { if (event.deltaY > 10) openServices(); }} onTouchStart={(event) => { touchStartY.current = event.touches[0]?.clientY ?? null; }} onTouchEnd={(event) => { const start = touchStartY.current; const end = event.changedTouches[0]?.clientY; if (start !== null && end !== undefined && start - end > 40) openServices(); touchStartY.current = null; }}>
         <i className="ref-stars ref-stars-a" aria-hidden="true" /><i className="ref-stars ref-stars-b" aria-hidden="true" />
         <div className="ref-canvas">
           <div className="ref-background" />
           <div className="ref-home-ring" ref={ringRef} aria-label="Featured capabilities">
             {SERVICE_ITEMS.map((service) => {
               const [cover, ink] = PALETTES[service.accentPaletteIndex % PALETTES.length];
-              return <button key={service.id} type="button" className="ref-ring-card" style={{ background: cover, color: ink }} onClick={openServices} aria-label={`Explore ${service.title}`}>
+              return <button key={service.id} type="button" className="ref-ring-card" style={{ background: cover, color: ink }} onClick={() => openServices(BOOKS.find((item) => item.id === service.id))} aria-label={`Explore ${service.title}`}>
                 <small>{service.num} · {categoryFor(service.id)}</small><b>{service.title}</b><i>{service.tagline}</i>{service.bullets.slice(0, 3).map((bullet) => <u key={bullet}>◆ {bullet}</u>)}<span className="ref-card-edge" />
               </button>;
             })}
@@ -253,19 +242,41 @@ export function DesignTwoExperience() {
           <div className="ref-stack">
             <nav className="ref-nav" aria-label="Main navigation">
               <a className="ref-wordmark" href="#home" onClick={(event) => { event.preventDefault(); goHome(); }}><b>RMT</b><span>Rainbow<br />Media Tech</span></a>
-              <div className="ref-nav-links"><button onClick={openServices}>Planning</button><button onClick={openServices}>Branding</button><button onClick={openServices}>Marketing</button><button onClick={openServices}>Growth</button></div>
-              <button className="ref-metal-button ref-nav-button" type="button" onClick={openServices}><span>Our services</span></button>
+              <div className={`ref-nav-links${navOpen ? ' is-open' : ''}`}>
+                <button onClick={() => openCompanyPage('about-us')}>Who we are</button>
+                <button onClick={() => openCompanyPage('about-us')}>About us</button>
+                <button onClick={() => openCompanyPage('mission-vision')}>Mission</button>
+                <button onClick={() => openCompanyPage('our-process')}>Our process</button>
+                <button onClick={() => openCompanyPage('industries')}>Industries</button>
+              </div>
+              <button className="ref-mobile-menu-toggle" type="button" onClick={() => setNavOpen((open) => !open)} aria-label={navOpen ? 'Close menu' : 'Open menu'}>{navOpen ? <X size={17} /> : <Menu size={17} />}</button>
+              <button className="ref-metal-button ref-nav-button" type="button" onClick={() => openServices()}><span>Our services</span></button>
             </nav>
             <div className="ref-badge"><i>RMT</i><b>Marketing, tech and media under one roof</b></div>
             <h1 className="ref-title ref-title-one">Your complete</h1><h1 className="ref-title ref-title-two"><em>marketing partner</em></h1>
             <p className="ref-sub ref-sub-one"><b>From branding to lead generation.</b></p><p className="ref-sub ref-sub-two">Websites, apps, AI, social media and on-ground campaigns, all from one team.</p>
-            <button className="ref-metal-button ref-hero-button" type="button" onClick={openServices}><span>Explore services</span></button>
+            <button className="ref-metal-button ref-hero-button" type="button" onClick={() => openServices()}><span>Explore services</span></button>
           </div>
         </div>
-        <a className="ref-whatsapp" href={BUSINESS_INFO.whatsappHref} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><span>WA</span></a>
+        <a className="ref-whatsapp" href={BUSINESS_INFO.whatsappHref} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.3-2A13 13 0 1 0 16 3Zm0 2.3a10.7 10.7 0 1 1-6.1 19.3l-.4-.2-3.6 1.1 1.2-3.5-.3-.4A10.7 10.7 0 0 1 16 5.3Zm-4 5.5c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.6-.2-.8.2l-1 1.2c-.2.2-.4.3-.7.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.4-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.4-.6.1-.3.1-.5 0-.7l-1-2.4c-.3-.6-.5-.5-.7-.5Z" /></svg></a>
       </section>
 
-      <section className="ref-services" id="services" aria-label="All services">
+      <section className={`ref-services${grid ? ' is-grid' : ''}`} id="services" aria-label="All services" onWheel={(event) => {
+        if (event.deltaY > 10 && (selected || !grid)) {
+          event.preventDefault();
+          setSelected(null);
+          setGrid(true);
+          requestAnimationFrame(() => stageRef.current?.scrollTo({ top: 0 }));
+        } else if (event.deltaY < -10 && grid && stageRef.current?.scrollTop === 0) {
+          event.preventDefault();
+          setGrid(false);
+        }
+      }} onTouchStart={(event) => { touchStartY.current = event.touches[0]?.clientY ?? null; }} onTouchEnd={(event) => {
+        const start = touchStartY.current, end = event.changedTouches[0]?.clientY;
+        if (start !== null && end !== undefined && start - end > 48 && (selected || !grid)) { setSelected(null); setGrid(true); }
+        else if (start !== null && end !== undefined && end - start > 48 && grid && stageRef.current?.scrollTop === 0) setGrid(false);
+        touchStartY.current = null;
+      }}>
         <div className="ref-service-stage" ref={stageRef}>
           {filtered.map((item) => <button key={item.id} className={`ref-book${selected?.id === item.id ? ' is-selected' : ''}`} data-item-id={item.id} type="button" onClick={() => selectBook(item)} aria-label={`Open ${item.title}`}>
             <span className="ref-book-shadow" /><span className="ref-book-back" style={{ background: item.cover }} /><span className="ref-book-spine" style={{ background: `linear-gradient(90deg,${item.cover},rgba(255,255,255,.25),${item.cover})` }} /><span className="ref-book-edge" /><span className="ref-book-top" /><span className="ref-book-bottom" />
@@ -295,10 +306,11 @@ export function DesignTwoExperience() {
           <div className="ref-detail-actions"><button className="ref-cta" type="button" onClick={() => startInquiry(selected.isService ? selected.title : undefined)}>Let&apos;s discuss <ArrowRight size={14} /></button><button className="ref-outline-cta" type="button" onClick={() => setSelected(null)}>All services</button></div>
         </aside>}
         {selected && <><button className="ref-close" type="button" onClick={() => setSelected(null)} aria-label="Close details"><X size={16} /></button><button className="ref-prev" type="button" onClick={() => moveBook(-1)} aria-label="Previous service">←</button><button className="ref-next" type="button" onClick={() => moveBook(1)} aria-label="Next service">→</button></>}
-        <p className="ref-hint">Drag to explore · Scroll to browse · Click a book to open</p>
+        <p className="ref-hint">Books flow around the gallery · Scroll for all services · Click to open</p>
         <div className="ref-mode-switch"><button type="button" className={!grid ? 'is-active' : ''} onClick={() => setGrid(false)}>Orbit</button><button type="button" className={grid ? 'is-active' : ''} onClick={() => setGrid(true)}>Grid</button></div>
       </section>
-      <InquiryDrawer key={drawerVersion} open={drawerOpen} preselectedService={preselected} sessionId={sessionId} viewedServices={viewed} sessionStartMs={startTime.current} onClose={() => setDrawerOpen(false)} />
     </main>
+    <InquiryDrawer key={drawerVersion} open={drawerOpen} preselectedService={preselected} sessionId={sessionId} viewedServices={viewed} sessionStartMs={startTime.current} onClose={() => setDrawerOpen(false)} />
+    </>
   );
 }
