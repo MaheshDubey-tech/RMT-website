@@ -43,14 +43,14 @@ interface CamPose {
 
 const PI = Math.PI;
 const ST = (2 * PI) / 36;
-const PW = 2.05;
+const PW = 1.7;
 const PH = (PW * 763) / 567;
 const PY = 1.95;
-const GALLERY_OUTER_RADIUS = 29.5;
-const GALLERY_INNER_RADIUS = 22.5;
+const GALLERY_OUTER_RADIUS = 23.4;
+const GALLERY_INNER_RADIUS = 17.6;
 const OUTER_CARD_RADIUS = GALLERY_OUTER_RADIUS - 0.02;
 const INNER_CARD_RADIUS = GALLERY_INNER_RADIUS + 0.02;
-const WALK_RADIUS = (GALLERY_OUTER_RADIUS + GALLERY_INNER_RADIUS) / 2;
+const WALK_RADIUS = GALLERY_OUTER_RADIUS - 2.4;
 
 function createVerticalGradientTex(
   stops: [number, string][],
@@ -433,8 +433,8 @@ export const ThreeGalleryScene = forwardRef<ThreeGalleryHandle, ThreeGalleryScen
       const defaultTheta = () => 0.14 + (isPortrait() && smQuery.matches ? 0.9 * ST : 0);
       const walkPose = (t: number): CamPose =>
         isPortrait()
-          ? { th: t, r: WALK_RADIUS - 0.2, yaw: 1.05, y: 1.9, pitch: -0.1 }
-          : { th: t, r: WALK_RADIUS, yaw: 1.05, y: 1.92, pitch: -0.12 };
+          ? { th: t, r: WALK_RADIUS - 0.2, yaw: -0.42, y: 1.9, pitch: -0.1 }
+          : { th: t, r: WALK_RADIUS, yaw: -0.3, y: 1.92, pitch: -0.12 };
 
       const focusPose = (a: number, outer: boolean): CamPose => {
         const p = isPortrait();
