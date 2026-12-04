@@ -223,7 +223,7 @@ export function InquiryDrawer({
                   </p>
                   {!success.emailSent && (
                     <p className="mt-2 rounded bg-[#F3C64E]/60 px-2.5 py-1.5 text-xs text-[#09234A]">
-                      Saved to Live Desk. Tap WhatsApp below for an instant reply from Mahesh &amp; team.
+                      No email alert was sent to the team. Tap WhatsApp below to follow up directly.
                     </p>
                   )}
                 </div>

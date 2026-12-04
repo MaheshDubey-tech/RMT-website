@@ -11,7 +11,7 @@ import {
   isAdminAuthenticated,
   verifySameOrigin,
 } from '@/lib/security';
-import { listActiveVisitors, listInquiries, saveInquiry } from '@/lib/storage';
+import { listActiveVisitors, listInquiries, saveInquiry, updateInquiry } from '@/lib/storage';
 import { extractTelemetry } from '@/lib/telemetry';
 import type { CustomerInquiry } from '@/lib/types';
 
@@ -151,13 +151,15 @@ export async function POST(request: NextRequest) {
     },
   };
 
+  // Persist the lead before contacting external notification providers. If an
+  // email service is unavailable or slow, the inquiry remains available in the
+  // Live Desk and its delivery status can be recorded afterward.
+  await saveInquiry(draftInquiry);
   const delivery = await dispatchInquiryNotifications(draftInquiry);
-  const finalInquiry: CustomerInquiry = {
+  const finalInquiry = (await updateInquiry(id, { emailDelivery: delivery })) ?? {
     ...draftInquiry,
     emailDelivery: delivery,
   };
-
-  await saveInquiry(finalInquiry);
   broadcastRealtime({ type: 'inquiry:new', data: finalInquiry });
 
   return NextResponse.json(
@@ -170,7 +172,7 @@ export async function POST(request: NextRequest) {
       customerAckSent: delivery.customerAckSent,
       message: delivery.sent
         ? `Thank you, ${finalInquiry.name}! Your inquiry (${finalInquiry.id}) has been emailed to our team.`
-        : `Thank you, ${finalInquiry.name}! Your inquiry (${finalInquiry.id}) has been logged in our real-time desk.`,
+        : `Thank you, ${finalInquiry.name}! Your inquiry (${finalInquiry.id}) was received, but an email alert was not sent. Please use WhatsApp below to follow up.`,
     },
     { status: 201 }
   );

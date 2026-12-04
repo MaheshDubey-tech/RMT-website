@@ -132,7 +132,11 @@ export async function listInquiries(): Promise<CustomerInquiry[]> {
 
 export async function updateInquiry(
   id: string,
-  patch: { status?: InquiryStatus; notes?: string }
+  patch: {
+    status?: InquiryStatus;
+    notes?: string;
+    emailDelivery?: CustomerInquiry['emailDelivery'];
+  }
 ): Promise<CustomerInquiry | null> {
   const kv = getKvConfig();
   if (kv) {
@@ -146,6 +150,7 @@ export async function updateInquiry(
         ...current,
         ...(patch.status ? { status: patch.status } : {}),
         ...(typeof patch.notes === 'string' ? { notes: patch.notes } : {}),
+        ...(patch.emailDelivery ? { emailDelivery: patch.emailDelivery } : {}),
         updatedAt: new Date().toISOString(),
       };
       list[idx] = updatedItem;
@@ -164,6 +169,7 @@ export async function updateInquiry(
     ...current,
     ...(patch.status ? { status: patch.status } : {}),
     ...(typeof patch.notes === 'string' ? { notes: patch.notes } : {}),
+    ...(patch.emailDelivery ? { emailDelivery: patch.emailDelivery } : {}),
     updatedAt: new Date().toISOString(),
   };
   store.inquiries[idx] = updatedItem;
