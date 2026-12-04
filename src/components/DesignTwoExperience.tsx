@@ -129,7 +129,10 @@ export function DesignTwoExperience() {
     const stage = stageRef.current;
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>('.ref-book'));
     let frame = 0;
-    const angleAtPhase = (phase: number) => (Math.PI / 4) + (Math.PI * 2 * phase);
+    const orbitWindow = 0.20;
+    const angleAtPhase = (phase: number) => phase <= orbitWindow
+      ? (Math.PI / 4) + (Math.PI * 1.5) * (phase / orbitWindow)
+      : (Math.PI / 4) + (Math.PI * 1.5) + (Math.PI * 0.5) * ((phase - orbitWindow) / (1 - orbitWindow));
     const orbit = () => {
       const width = window.innerWidth, height = window.innerHeight;
       const mobile = width < 760;
@@ -144,13 +147,14 @@ export function DesignTwoExperience() {
       const shown = filtered.map((book) => ({ book, node: nodesByElement.get(book.id) })).filter((entry): entry is { book: BookItem; node: HTMLElement } => Boolean(entry.node));
       shown.forEach(({ book, node }, index) => {
         const isSelected = selected?.id === book.id;
-        let x: number, y: number, scale: number;
+        let x: number, y: number, scale: number, orbitVisible = true;
         if (grid) {
           x = width / 2;
           y = height / 2;
           scale = 1;
         } else {
           const itemPhase = ((index / Math.max(1, shown.length)) + speed) % 1;
+          orbitVisible = itemPhase <= orbitWindow;
           const angle = angleAtPhase(itemPhase);
           const cosine = Math.cos(angle), sine = Math.sin(angle);
           x = cx + rx * cosine;
@@ -169,9 +173,9 @@ export function DesignTwoExperience() {
         const targetY = isSelected ? height * (mobile ? 0.20 : 0.5) : y;
         const bookLeft = isSelected ? targetX - bw : targetX - bw / 2;
         node.style.transform = `translate3d(${bookLeft}px,${targetY - bh / 2}px,${Math.round(depth * 150)}px) rotateZ(${isSelected ? 0 : Math.cos(angle) * 9}deg) rotateY(${isSelected ? 0 : Math.sin(angle) * -13}deg) scale(${scale})`;
-        node.style.opacity = isSelected ? '1' : panelActive ? '0.45' : '1';
+        node.style.opacity = isSelected ? '1' : !grid && !orbitVisible ? '0' : panelActive ? '0.2' : '1';
         node.style.zIndex = String(Math.round(depth * 100) + (isSelected ? 500 : 0));
-        node.style.pointerEvents = panelActive && !isSelected ? 'none' : 'auto';
+        node.style.pointerEvents = panelActive && !isSelected || !grid && !orbitVisible && !isSelected ? 'none' : 'auto';
       });
       frame = requestAnimationFrame(orbit);
     };
