@@ -83,11 +83,11 @@ export function DesignTwoExperience() {
     const animationStartedAt = performance.now();
     const step = 360 / cards.length;
     const place = (now: number) => {
-      const mobile = window.innerWidth <= 820;
+      const mobile = window.innerWidth <= 820 || window.matchMedia('(max-height: 500px) and (pointer: coarse)').matches;
       const radius = mobile ? Math.min(window.innerWidth * 1.15, 520) : 891;
       const cutoff = mobile ? 15 : 43;
-      // phase is measured in degrees; phone cards move at a readable 25°/second.
-      const phase = (now - animationStartedAt) * (mobile ? 0.025 : 0.0035);
+      // phase is measured in degrees; phone cards move at a calm 12°/second.
+      const phase = (now - animationStartedAt) * (mobile ? 0.012 : 0.0035);
       cards.forEach((card, index) => {
         const angle = (((index * step + phase) % 360) + 540) % 360 - 180;
         if (Math.abs(angle) > cutoff) {

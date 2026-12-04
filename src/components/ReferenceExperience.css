@@ -122,16 +122,22 @@
   .ref-browser-page { left: 5px; right: 5px; padding: 8px 10px; gap: 8px; flex-wrap: wrap; align-content: center; }
   .ref-proof { flex-basis: 100%; gap: 4px; }.ref-proof div { display: block; padding: 4px 5px; font-size: 7px; }.ref-proof b { display: block; font-size: 11px; }
   .ref-browser-contact { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; font-size: 8px; }.ref-browser-cta { width: 112px; height: 28px; font-size: 9px; }
-  .ref-whatsapp { right: 8px; bottom: 123px; width: 40px; height: 40px; font-size: 10px; }
+  .ref-whatsapp { right: 4px; bottom: 123px; width: 36px; height: 36px; font-size: 10px; }
   .ref-service-top { padding: 12px; }.ref-client-count { display: none; }.ref-service-wordmark { top: 15px; left: 16px; transform: none; font-size: 15px; text-align: left; }.ref-top-actions { margin-left: auto; gap: 5px; }.ref-pill { min-height: 34px; padding: 0 10px; font-size: 10px; }.ref-search input { width: min(25vw,120px); }.ref-search svg { display: none; }
   .ref-services.is-grid .ref-service-stage { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 12px; padding: 170px 12px 85px; }.ref-services.is-grid .ref-book { width: min(var(--book-w),100%); }.ref-services.is-grid .ref-center-copy { top: 90px; width: 96vw; padding: 7px 8px; scale: 1; }.ref-services.is-grid .ref-chips { gap: 4px; }.ref-services.is-grid .ref-chips button { padding: 5px 7px; font-size: 8px; }
   .ref-center-copy { top: 49%; width: 94vw; }.ref-center-copy h2 { font-size: clamp(31px,9vw,48px); }.ref-center-copy p { max-width: 330px; margin: 10px auto 14px; font-size: 11px; line-height: 1.5; }.ref-chips { max-width: 95vw; gap: 5px; margin-top: 11px; }.ref-chips button { padding: 6px 9px; font-size: 9px; }.ref-result-count { font-size: 9px; }
   .ref-detail-panel { left: 6%; top: auto; bottom: 64px; width: 88%; max-height: 47vh; transform: none; padding: 12px 14px; border: 1px solid rgba(11,31,74,.13); border-radius: 12px; background: rgba(251,248,241,.94); backdrop-filter: blur(8px); }.ref-detail-panel h2 { font-size: 27px; }.ref-detail-panel p { font-size: 11px; line-height: 1.45; }.ref-detail-panel .ref-detail-description { font-size: 10px; }.ref-detail-panel ul { margin: 8px 0 10px; }.ref-detail-panel li { padding: 5px 0; font-size: 10px; }.ref-close { left: 12px; top: 60px; width: 36px; height: 36px; }.ref-prev,.ref-next { bottom: 14px; }.ref-mode-switch { right: 50%; bottom: 14px; transform: translateX(50%); }.ref-hint { display: none; }
 }
-@media (max-width: 820px) and (max-height: 740px) { .ref-home-ring { display: none; } }
+@media (max-width: 820px) and (max-height: 740px) {
+  .ref-ring-card { bottom: 118px; width: clamp(64px,16vw,96px); height: min(36vw,140px); padding: 8px 6px; }
+  .ref-ring-card small { font-size: 6px; }.ref-ring-card b { font-size: clamp(10px,2.6vw,12px); }.ref-ring-card i { font-size: 6px; }
+}
 @media (max-height: 500px) and (pointer: coarse) {
   .ref-canvas { left: 0; width: 100vw; height: 100svh; transform: none; }
-  .ref-home-ring,.ref-side { display: none; }
+  .ref-home-ring { width: 100vw; height: 100svh; perspective: 78vw; perspective-origin: 50% 100%; opacity: .72; }
+  .ref-side { display: none; }
+  .ref-ring-card { bottom: 90px; width: clamp(72px,12vw,104px); height: min(14vw,110px); margin-left: clamp(-52px,-6vw,-36px); padding: 7px 6px; }
+  .ref-ring-card small { font-size: 6px; }.ref-ring-card b { font-size: clamp(10px,2.3vw,12px); }.ref-ring-card i { font-size: 6px; }
   .ref-stack { position: absolute; inset: 0; z-index: 300; }
   .ref-nav { left: 12px; top: 8px; width: calc(100% - 24px); height: 46px; border-radius: 24px; }
   .ref-wordmark { left: 14px; height: 44px; gap: 7px; font-size: 12px; }.ref-wordmark b { font-size: 17px; }.ref-wordmark span { padding-left: 7px; }
