@@ -164,7 +164,7 @@ export function InquiryDrawer({
 
       <aside
         aria-label="Project Inquiry Drawer"
-        className={`fixed bottom-0 right-0 top-0 z-40 w-[min(94vw,460px)] overflow-y-auto bg-[#F9E3DF] text-[#09234A] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.1,0.85,0.2,1)] ${
+        className={`fixed bottom-0 right-0 top-0 z-40 w-[min(94vw,460px)] overflow-y-auto bg-[#F6F3EC] text-[#09234A] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.1,0.85,0.2,1)] ${
           open ? 'translate-x-0' : 'translate-x-[102%]'
         }`}
       >

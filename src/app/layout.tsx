@@ -21,13 +21,13 @@ const dmMono = DM_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#F8F7F3',
+  themeColor: '#0B1F3A',
 };
 
 export const metadata: Metadata = {
-  title: `${BUSINESS_INFO.name} — ${BUSINESS_INFO.tagline}`,
+  title: `${BUSINESS_INFO.name} — Complete Marketing Partner`,
   description:
-    'Rainbow Media Tech helps businesses in Vasai-Virar grow with digital marketing, SEO, Google and Meta Ads, website development, social media, lead generation and creative services.',
+    'A growth marketing partner for ambitious businesses. Rainbow Media Tech brings planning, branding, websites, apps, AI, marketing and media together to build demand and generate qualified leads.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://rmt-website-eta.vercel.app'),
   keywords: [
     'Rainbow Media Tech',
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     ...SEO_PAGES.map((page) => page.title),
   ],
   openGraph: {
-    title: `${BUSINESS_INFO.name} — Transforming Ideas Into Digital Success`,
+    title: `${BUSINESS_INFO.name} — Complete Marketing Partner`,
     description:
-      'Your Growth Partner for Digital Marketing, Web & App Development, AI Automation, and Creative Media.',
+      'Planning, branding, marketing and growth for ambitious businesses.',
     type: 'website',
   },
   robots: {

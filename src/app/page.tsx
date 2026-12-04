@@ -1,5 +1,5 @@
-import { RainbowExperience } from '@/components/RainbowExperience';
+import { DesignTwoExperience } from '@/components/DesignTwoExperience';
 
 export default function HomePage() {
-  return <RainbowExperience />;
+  return <DesignTwoExperience />;
 }
