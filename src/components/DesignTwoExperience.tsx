@@ -139,7 +139,7 @@ export function DesignTwoExperience() {
       const rx = (mobile ? 0.47 : 0.42) * width;
       const ry = (mobile ? 0.32 : 0.40) * height;
       const cx = width / 2, cy = height * (mobile ? 0.53 : 0.53);
-      const speed = ((Date.now() - startTime.current) / 1000) * 0.012;
+      const speed = ((Date.now() - startTime.current) / 1000) * 0.004;
       const nodesByElement = new Map(nodes.map((node) => [node.dataset.itemId || '', node]));
       const shown = filtered.map((book) => ({ book, node: nodesByElement.get(book.id) })).filter((entry): entry is { book: BookItem; node: HTMLElement } => Boolean(entry.node));
       shown.forEach(({ book, node }, index) => {
