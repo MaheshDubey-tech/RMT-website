@@ -230,9 +230,6 @@ export function DesignTwoExperience() {
             })}
           </div>
 
-          <aside className="ref-side ref-side-left"><h2>Who we are</h2><p>We&apos;re a full-service marketing partner for established businesses. We help you plan, build the brand, create demand and keep a steady flow of good leads coming in.</p><p>Business plan · Brand building · Lead generation · Measurable growth</p></aside>
-          <aside className="ref-side ref-side-right"><h2>Who we&apos;ve worked with</h2><p>Healthcare, real estate, beauty and cosmetics, transport and home maintenance, interiors and architecture, and more.</p><p>Led by a founder with 10+ years in marketing and expansion at HUL and P&amp;G.</p></aside>
-
           <div className="ref-browser" aria-label="Company overview">
             <div className="ref-browser-bar"><span className="ref-browser-dots"><i /><i /><i /></span><span>rainbowmediatech.com — Who We Are</span></div>
             <div className="ref-browser-page">
